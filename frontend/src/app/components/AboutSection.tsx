@@ -32,16 +32,16 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
   // Right card: 3 Core Pillars
   const promiseStats = [
     {
-      label: "Our Promise",
-      detail: "Pure Ingredients. Zero Shortcuts. Real Nutrition.",
+      label: "Daily Kitchen Hygiene",
+      detail: "100%",
     },
     {
-      label: "Freshly Prepared Meals",
-      detail: "Daily cooking with quality ingredients and fresh flavours.",
+      label: "Fresh Vegetable Batches",
+      detail: "Every Morning",
     },
     {
-      label: "Personalised for You",
-      detail: "Meal plans tailored to your taste, lifestyle and health goals.",
+      label: "Customer Satisfaction",
+      detail: "4.9/5 Rating",
     },
   ];
 
@@ -61,7 +61,7 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           
           {/* Left Column (7 cols): Story, Typography & 4 Feature Tiles */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
+          <div className="lg:col-span-7 flex flex-col justify-start gap-6">
             <div>
               {/* Category Eyebrow Badge with proper space in "ABOUT AROMA BITES" */}
               <div className="inline-flex items-center gap-2 bg-[#FBE4AC] text-[#402000] border border-[#F4B000]/50 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
@@ -81,14 +81,14 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
               </p>
 
               {/* About description story: Pure Black #000000 */}
-              <div className="space-y-4 font-poppins font-normal text-sm sm:text-base text-[#000000] leading-relaxed mb-8">
+              <div className="space-y-4 font-poppins font-normal text-sm sm:text-base text-[#000000] leading-relaxed mb-2">
                 <p>{descriptionP1}</p>
                 <p>{descriptionP2}</p>
               </div>
             </div>
 
             {/* 4 Feature Tiles (2x2 Grid) - Titles only without descriptions */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {qualityFeatures.map((feat, idx) => (
                 <div
                   key={idx}
@@ -153,7 +153,7 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
                   onClick={onOpenPlan}
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#F4B000] hover:bg-[#ffbd14] text-[#402000] font-poppins font-bold text-xs sm:text-sm uppercase tracking-wider py-4 px-6 rounded-full shadow-lg transition-all cursor-pointer"
                 >
-                  <span>Taste the Difference</span>
+                  <span>Book your Tasting meal</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

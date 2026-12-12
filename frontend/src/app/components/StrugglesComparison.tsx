@@ -65,7 +65,7 @@ export default function StrugglesComparison() {
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3.5 shadow-xs">
             COMPARISON
           </span>
-          <h2 className="font-poppins font-bold text-3xl sm:text-4xl md:text-5xl text-[#402000] tracking-tight uppercase">
+          <h2 className="font-poppins font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[48px] text-[#402000] tracking-tight uppercase lg:whitespace-nowrap">
             A BETTER WAY TO EAT EVERY DAY
           </h2>
           <p className="font-poppins font-normal text-sm sm:text-base text-[#806F5C] mt-3">
@@ -91,7 +91,7 @@ export default function StrugglesComparison() {
                       {item.num}
                     </div>
                     <div>
-                      <h4 className="font-poppins font-semibold text-base text-[#402000] mb-1">
+                      <h4 className="font-poppins font-bold text-base text-[#402000] mb-1">
                         {item.title}
                       </h4>
                       <p className="font-poppins font-normal text-xs sm:text-sm text-[#806F5C] leading-relaxed">
@@ -119,7 +119,7 @@ export default function StrugglesComparison() {
                       {item.num}
                     </div>
                     <div>
-                      <h4 className="font-poppins font-semibold text-base text-[#402000] mb-1">
+                      <h4 className="font-poppins font-bold text-base text-[#402000] mb-1">
                         {item.title}
                       </h4>
                       <p className="font-poppins font-normal text-xs sm:text-sm text-[#806F5C] leading-relaxed">

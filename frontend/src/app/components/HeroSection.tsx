@@ -14,7 +14,7 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
   const description =
     cmsContent?.description ||
     "Fresh, nutritious and chef-crafted meals tailored to your taste and everyday health goals.";
-  const primaryCta = cmsContent?.cta_primary_text || "Create My Personal Plan";
+  const primaryCta = cmsContent?.cta_primary_text || "Select your Meal Plan";
   const secondaryCta = cmsContent?.cta_secondary_text || "Watch How It Works";
 
   return (
@@ -46,7 +46,7 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
               {description}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary CTA */}
             <div className="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
               <button
                 onClick={onOpenPlan}
@@ -54,16 +54,6 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
               >
                 <span>{primaryCta}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={onOpenVideo}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-[#FFFDF7] text-[#402000] border border-[#F0E5CF] hover:border-[#E87524]/40 font-poppins font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
-              >
-                <div className="w-7 h-7 rounded-full bg-[#E87524]/10 group-hover:bg-[#E87524] text-[#E87524] group-hover:text-white flex items-center justify-center transition-colors">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                </div>
-                <span>{secondaryCta}</span>
               </button>
             </div>
 
@@ -89,7 +79,7 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
           <div className="lg:col-span-5 relative flex justify-center items-center">
             <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-none aspect-[4/5] rounded-[36px] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-[#FFFDF7] to-[#FBE4AC]/30 p-2 sm:p-3">
               <img
-                src="/hero-banner-new.png"
+                src="/image.png"
                 alt="Aroma Bites Fresh Delicious Meal"
                 className="w-full h-full object-cover rounded-[28px]"
               />

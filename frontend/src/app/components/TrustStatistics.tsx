@@ -87,7 +87,7 @@ export default function TrustStatistics({ onSubscribe }: TrustStatisticsProps) {
             onClick={onSubscribe}
             className="inline-flex items-center gap-2.5 bg-[#E87524] hover:bg-[#d66518] text-white font-poppins font-semibold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-[#E87524]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
           >
-            <span>Subscribe To Aroma Bites</span>
+            <span>Subscribe to Our Homely meals.</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

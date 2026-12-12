@@ -144,7 +144,10 @@ export default function Home() {
     district: "East Delhi",
     state: "Delhi",
     country: "India",
-    packageSelection: "Bespoke Plan (₹279/meal)",
+    pinCode: "",
+    packageSelection: "Lunch",
+    category: "Economy",
+    combo: "Lunch",
     tastingSlot: "Lunch - 1 PM",
     descriptionAllergies: "",
   });
@@ -159,7 +162,7 @@ export default function Home() {
 
     const payload = {
       ...formData,
-      fullAddress: `${formData.streetAddress}, ${formData.city}, ${formData.district}, ${formData.state}, ${formData.country}`,
+      fullAddress: `${formData.streetAddress}, ${formData.city}, ${formData.district}, ${formData.state} - ${formData.pinCode}`,
       recipientEmail: "leads@aromabites.in",
       submittedAt: new Date().toISOString(),
     };
@@ -175,7 +178,7 @@ export default function Home() {
         district: formData.district,
         state: formData.state,
         country: formData.country,
-        packageSelection: formData.packageSelection,
+        packageSelection: `${formData.packageSelection} (${formData.category} - ${formData.combo})`,
         tastingSlot: formData.tastingSlot,
         descriptionAllergies: formData.descriptionAllergies,
         source_page: "Home Page Modal",
@@ -201,9 +204,9 @@ export default function Home() {
           "Customer Name": formData.name,
           "Contact Number": formData.contactNo,
           "Email Address": formData.email || "Not Provided",
-          "Package Selected": formData.packageSelection,
+          "Package Selected": `${formData.packageSelection} (${formData.category} - ${formData.combo})`,
           "Tasting Slot": formData.tastingSlot,
-          "Complete Address": `${formData.streetAddress}, ${formData.city}, ${formData.district}, ${formData.state}, ${formData.country}`,
+          "Complete Address": `${formData.streetAddress}, ${formData.city}, ${formData.district}, ${formData.state} - ${formData.pinCode}`,
           "Preferences / Allergies": formData.descriptionAllergies || "None",
           "Date & Time": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
         }),
@@ -386,154 +389,6 @@ export default function Home() {
 
               {/* Large, Subtle Dashed Circular / Oval Ring outline around the central composition */}
               <div className="absolute inset-x-12 sm:inset-x-20 top-12 sm:top-14 bottom-14 sm:bottom-16 border-[1.5px] border-dashed border-[#F4B000]/35 rounded-[50%] pointer-events-none z-0" />
-
-              {/* =================================================== */}
-              {/* 3. FOOD DECORATIONS (Pixel Placed from Reference) */}
-              {/* =================================================== */}
-
-              {/* Upper-Left: Avocado Illustration */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, rotate: -20 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  rotate: -12,
-                  y: [0, -6, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.5, delay: 0.1 },
-                  scale: { duration: 0.5, delay: 0.1 },
-                  y: { repeat: Infinity, duration: 3.5, ease: "easeInOut" },
-                }}
-                className="absolute top-[8%] left-[8%] sm:left-[10%] w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-avocado.png"
-                  alt="Avocado"
-                  className="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)]"
-                />
-              </motion.div>
-
-              {/* Leaf near avocado */}
-              <motion.div
-                animate={{ y: [0, -5, 0], rotate: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
-                className="absolute top-[28%] left-[7%] sm:left-[8%] w-5 h-5 sm:w-7 sm:h-7 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-leaf-1.png"
-                  alt="Leaf"
-                  className="w-full h-full object-contain filter drop-shadow-[0_3px_6px_rgba(0,0,0,0.08)]"
-                />
-              </motion.div>
-
-              {/* Upper-Right: Fresh Salad Bowl */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, rotate: 15 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  rotate: 0,
-                  y: [0, -6, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.5, delay: 0.15 },
-                  scale: { duration: 0.5, delay: 0.15 },
-                  y: { repeat: Infinity, duration: 3.8, ease: "easeInOut", delay: 0.3 },
-                }}
-                className="absolute top-[8%] right-[8%] sm:right-[10%] w-18 h-18 sm:w-28 sm:h-28 md:w-32 md:h-32 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-salad.png"
-                  alt="Fresh Salad Bowl"
-                  className="w-full h-full object-contain filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.14)]"
-                />
-              </motion.div>
-
-              {/* Leaf top-right near salad */}
-              <motion.div
-                animate={{ y: [0, -4, 0], rotate: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut", delay: 0.5 }}
-                className="absolute top-[7%] right-[22%] sm:right-[23%] w-5 h-5 sm:w-7 sm:h-7 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-leaf-2.png"
-                  alt="Leaf"
-                  className="w-full h-full object-contain filter drop-shadow-[0_3px_6px_rgba(0,0,0,0.08)]"
-                />
-              </motion.div>
-
-              {/* Lower-Left: Tiffin Meal Bento Box */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, rotate: -15 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  rotate: -6,
-                  y: [0, -5, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.5, delay: 0.2 },
-                  scale: { duration: 0.5, delay: 0.2 },
-                  y: { repeat: Infinity, duration: 3.4, ease: "easeInOut", delay: 0.6 },
-                }}
-                className="absolute bottom-[10%] left-[5%] sm:left-[6%] md:left-[7%] w-20 h-20 sm:w-32 sm:h-32 md:w-36 md:h-36 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-bento.png"
-                  alt="Tiffin Meal Box"
-                  className="w-full h-full object-contain filter drop-shadow-[0_12px_22px_rgba(0,0,0,0.16)]"
-                />
-              </motion.div>
-
-              {/* Leaf near bento */}
-              <motion.div
-                animate={{ y: [0, -4, 0] }}
-                transition={{ repeat: Infinity, duration: 2.9, ease: "easeInOut", delay: 0.8 }}
-                className="absolute bottom-[7%] left-[18%] sm:left-[19%] w-5 h-5 sm:w-6 sm:h-6 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-leaf-4.png"
-                  alt="Leaf"
-                  className="w-full h-full object-contain filter drop-shadow-[0_2px_5px_rgba(0,0,0,0.06)]"
-                />
-              </motion.div>
-
-              {/* Lower-Right: Whole Lemon Illustration */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, rotate: 15 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  rotate: 4,
-                  y: [0, -6, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.5, delay: 0.25 },
-                  scale: { duration: 0.5, delay: 0.25 },
-                  y: { repeat: Infinity, duration: 3.6, ease: "easeInOut", delay: 0.4 },
-                }}
-                className="absolute bottom-[10%] right-[7%] sm:right-[9%] md:right-[10%] w-18 h-18 sm:w-28 sm:h-28 md:w-32 md:h-32 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-lemon.png"
-                  alt="Lemon"
-                  className="w-full h-full object-contain filter drop-shadow-[0_10px_20px_rgba(244,176,0,0.25)]"
-                />
-              </motion.div>
-
-              {/* Leaf right above lemon */}
-              <motion.div
-                animate={{ y: [0, -5, 0], rotate: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 3.1, ease: "easeInOut", delay: 0.7 }}
-                className="absolute bottom-[46%] right-[8%] sm:right-[10%] w-5 h-5 sm:w-7 sm:h-7 z-10 select-none pointer-events-none"
-              >
-                <img
-                  src="/preloader-leaf-3.png"
-                  alt="Leaf"
-                  className="w-full h-full object-contain filter drop-shadow-[0_3px_6px_rgba(0,0,0,0.08)]"
-                />
-              </motion.div>
 
               {/* =================================================== */}
               {/* CENTRAL COMPOSITION CONTENT */}
@@ -957,17 +812,17 @@ export default function Home() {
                       />
                       <input
                         type="text"
-                        name="country"
-                        placeholder="Country"
-                        value={formData.country}
+                        name="pinCode"
+                        placeholder="Pin Code"
+                        value={formData.pinCode}
                         onChange={handleFormChange}
                         className="bg-[#3E2511] border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#F5B318]"
                       />
                     </div>
                   </div>
 
-                  {/* Package Selection & Tasting Slot */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Package Selection, Category & Combo */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-white/80 mb-1.5">
                         Package Selection *
@@ -978,38 +833,58 @@ export default function Home() {
                         onChange={handleFormChange}
                         className="w-full bg-[#3E2511] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B318]"
                       >
-                        <option value="Select Plan (₹199/meal)">Select Plan (₹199 / meal)</option>
-                        <option value="Bespoke Plan (₹279/meal)">Bespoke Plan (₹279 / meal) — Most Popular</option>
-                        <option value="Macro High-Protein (₹249/meal)">Macro Plan (₹249 / meal)</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-white/80 mb-1.5">
-                        Tasting Slot *
+                        Category *
                       </label>
                       <select
-                        name="tastingSlot"
-                        value={formData.tastingSlot}
+                        name="category"
+                        value={formData.category}
                         onChange={handleFormChange}
                         className="w-full bg-[#3E2511] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B318]"
                       >
-                        <option value="Breakfast - 8 AM">Breakfast - 8 AM</option>
-                        <option value="Lunch - 1 PM">Lunch - 1 PM</option>
-                        <option value="Dinner - 8 PM">Dinner - 8 PM</option>
+                        <option value="Economy">Economy</option>
+                        <option value="Premium">Premium</option>
+                        <option value="Luxury">Luxury</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-white/80 mb-1.5">
+                        Combo *
+                      </label>
+                      <select
+                        name="combo"
+                        value={formData.combo}
+                        onChange={handleFormChange}
+                        className="w-full bg-[#3E2511] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B318]"
+                      >
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Breakfast + Lunch + Dinner">Breakfast + Lunch + Dinner</option>
+                        <option value="Breakfast + Lunch">Breakfast + Lunch</option>
+                        <option value="Lunch + Dinner">Lunch + Dinner</option>
+                        <option value="Breakfast + Dinner">Breakfast + Dinner</option>
                       </select>
                     </div>
                   </div>
 
-                  {/* Description / Any Allergies */}
+                  {/* Special Instructions */}
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-white/80 mb-1.5">
-                      Description / Any Allergies
+                      Special Instructions
                     </label>
                     <textarea
                       name="descriptionAllergies"
                       rows={3}
-                      placeholder="Mention any preferences, allergies, or fitness goals (e.g., lactose intolerant, low oil, no onions, high protein...)"
+                      placeholder="Mention your preferences, Likes or Dislikes, Any Allergies, Oil Preference (Like Less Oil)"
                       value={formData.descriptionAllergies}
                       onChange={handleFormChange}
                       className="w-full bg-[#3E2511] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#F5B318] resize-none"
@@ -1030,7 +905,7 @@ export default function Home() {
                         </div>
                       ) : (
                         <>
-                          <span>Confirm &amp; Start Tasting Plan</span>
+                          <span>SUBMIT</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}

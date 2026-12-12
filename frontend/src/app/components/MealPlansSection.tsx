@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, CheckCircle2, ArrowRight } from "lucide-react";
+import { Check, CheckCircle2, ArrowRight, XCircle } from "lucide-react";
 import { SubscriptionPlan } from "../../types/cms";
 
 interface MealPlansSectionProps {
@@ -72,7 +72,182 @@ export default function MealPlansSection({
     },
   ];
 
-  const plansToRender = (cmsPlans && cmsPlans.length > 0) ? cmsPlans : defaultPlans;
+  const breakfastPlans = [
+    {
+      name: "Classic Breakfast",
+      tagline: "Simple & Satisfying",
+      price_per_meal: 99,
+      original_price_per_meal: undefined,
+      badge: "Everyday",
+      is_popular: false,
+      highlight_label: "Ideal for everyday breakfast needs.",
+      features: [
+        "✓ Main Breakfast Dish",
+        "✓ Chutney / Pickle / Accompaniment",
+        "✕ Additional Nutritious Side",
+        "✕ Premium Side Dish",
+      ],
+    },
+    {
+      name: "Balanced Breakfast",
+      tagline: "Extra Goodness",
+      price_per_meal: 119,
+      original_price_per_meal: undefined,
+      badge: "Most Popular",
+      is_popular: true,
+      highlight_label: "Ideal for an active and busy lifestyle.",
+      features: [
+        "✓ Main Breakfast Dish",
+        "✓ Chutney / Pickle / Accompaniment",
+        "✓ Additional Nutritious Side",
+        "✕ Premium Side Dish",
+      ],
+    },
+    {
+      name: "Premium Breakfast",
+      tagline: "Wholesome & Fulfilling",
+      price_per_meal: 139,
+      original_price_per_meal: undefined,
+      badge: "Chef Special",
+      is_popular: false,
+      highlight_label: "Ideal for a more elaborate breakfast experience.",
+      features: [
+        "✓ Main Breakfast Dish",
+        "✓ Chutney / Pickle / Accompaniment",
+        "✓ Additional Nutritious Side",
+        "✓ Premium Side Dish",
+      ],
+    },
+  ];
+
+  const lunchPlans = [
+    {
+      name: "Classic Lunch",
+      tagline: "Everyday Ghar Ka Khana",
+      price_per_meal: 99,
+      original_price_per_meal: undefined,
+      badge: "Everyday",
+      is_popular: false,
+      highlight_label: "Simple, wholesome everyday lunch.",
+      features: [
+        "✓ 1 Sabji – 200 g",
+        "✓ 4 Tawa Roti",
+        "✓ Fresh Salad",
+        "✓ Pickle",
+        "✕ Dal & Rice",
+        "✕ Sweet",
+        "✕ Curd / Raita",
+      ],
+    },
+    {
+      name: "Balanced Lunch",
+      tagline: "More Variety, More Goodness",
+      price_per_meal: 119,
+      original_price_per_meal: undefined,
+      badge: "Most Popular",
+      is_popular: true,
+      highlight_label: "Ideal for daily office & home lunch.",
+      features: [
+        "✓ 1 Sabji – 180 g",
+        "✓ 4 Tawa Roti",
+        "✓ Fresh Salad",
+        "✓ Pickle",
+        "✓ Dal & Rice",
+        "✓ Sunday Special Sweet",
+        "✕ Curd / Raita",
+      ],
+    },
+    {
+      name: "Premium Lunch",
+      tagline: "The Complete Thali Experience",
+      price_per_meal: 139,
+      original_price_per_meal: undefined,
+      badge: "Chef Special",
+      is_popular: false,
+      highlight_label: "Complete thali with sweet & curd.",
+      features: [
+        "✓ 1 Sabji – 180 g",
+        "✓ 4 Tawa Roti",
+        "✓ Fresh Salad",
+        "✓ Pickle",
+        "✓ Dal & Rice",
+        "✓ Daily In-house Sweet",
+        "✓ Thick Curd / Raita",
+      ],
+    },
+  ];
+
+  const dinnerPlans = [
+    {
+      name: "Classic Dinner",
+      tagline: "Simple & Comforting",
+      price_per_meal: 99,
+      original_price_per_meal: undefined,
+      badge: "Everyday",
+      is_popular: false,
+      highlight_label: "Light, comforting homestyle dinner.",
+      features: [
+        "✓ 1 Sabji – 200 g",
+        "✓ 4 Tawa Roti",
+        "✓ Fresh Salad",
+        "✓ Pickle",
+        "✕ Dal & Rice",
+        "✕ Sweet",
+        "✕ Curd / Raita",
+      ],
+    },
+    {
+      name: "Balanced Dinner",
+      tagline: "Wholesome Evening Meal",
+      price_per_meal: 119,
+      original_price_per_meal: undefined,
+      badge: "Most Popular",
+      is_popular: true,
+      highlight_label: "Balanced nutrition for your evening.",
+      features: [
+        "✓ 1 Sabji – 180 g",
+        "✓ 4 Tawa Roti",
+        "✓ Fresh Salad",
+        "✓ Pickle",
+        "✓ Dal & Rice",
+        "✓ Sunday Special Sweet",
+        "✕ Curd / Raita",
+      ],
+    },
+    {
+      name: "Premium Dinner",
+      tagline: "A Delightful End to Your Day",
+      price_per_meal: 139,
+      original_price_per_meal: undefined,
+      badge: "Chef Special",
+      is_popular: false,
+      highlight_label: "Complete dinner thali with sweet & curd.",
+      features: [
+        "✓ 1 Sabji – 180 g",
+        "✓ 4 Tawa Roti",
+        "✓ Fresh Salad",
+        "✓ Pickle",
+        "✓ Dal & Rice",
+        "✓ Daily In-house Sweet",
+        "✓ Thick Curd / Raita",
+      ],
+    },
+  ];
+
+  const plansToRender =
+    selectedMealSlot === "Breakfast"
+      ? breakfastPlans
+      : selectedMealSlot === "Lunch"
+      ? lunchPlans
+      : selectedMealSlot === "Dinner"
+      ? dinnerPlans
+      : selectedMealSlot === "Lunch"
+      ? lunchPlans
+      : selectedMealSlot === "Dinner"
+      ? dinnerPlans
+      : cmsPlans && cmsPlans.length > 0
+      ? cmsPlans
+      : defaultPlans;
 
   const badge = cmsContent?.badge || "FLEXIBLE DAILY MEAL SUBSCRIPTIONS";
   const heading = cmsContent?.heading || "FIND YOUR PERFECT MEAL PLAN";
@@ -208,20 +383,40 @@ export default function MealPlansSection({
                       What's Included:
                     </p>
                     <ul className="space-y-2.5">
-                      {plan.features?.map((feature, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                          <CheckCircle2
-                            className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
-                              isFeatured ? "text-[#F4B000]" : "text-[#38864B]"
-                            }`}
-                          />
-                          <span
-                            className={isFeatured ? "text-white/90" : "text-[#806F5C]"}
-                          >
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
+                      {plan.features?.map((feature, fIdx) => {
+                        const isExcluded = feature.startsWith("✕");
+                        const cleanText = feature.replace(/^[✓✕]\s*/, "");
+                        return (
+                          <li key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                            {isExcluded ? (
+                              <XCircle
+                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
+                                  isFeatured ? "text-white/35" : "text-gray-300"
+                                }`}
+                              />
+                            ) : (
+                              <CheckCircle2
+                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
+                                  isFeatured ? "text-[#F4B000]" : "text-[#38864B]"
+                                }`}
+                              />
+                            )}
+                            <span
+                              className={
+                                isExcluded
+                                  ? isFeatured
+                                    ? "text-white/40 line-through"
+                                    : "text-gray-400 line-through"
+                                  : isFeatured
+                                  ? "text-white/90"
+                                  : "text-[#806F5C]"
+                              }
+                            >
+                              {cleanText}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 </div>

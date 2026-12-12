@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Star, ChevronLeft, ChevronRight, ArrowRight, Play, Check } from "lucide-react";
 import { TestimonialItem } from "../../types/cms";
 
@@ -16,6 +16,8 @@ export default function CustomerReviews({
   cmsContent,
 }: CustomerReviewsProps) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [videoPage, setVideoPage] = useState(0);
 
   const categories = [
     "Everyday Tiffin Experience",
@@ -39,18 +41,42 @@ export default function CustomerReviews({
       customer: "Sneha Kapur, Dilshad Garden",
       tag: "Working Professional",
       image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+      videoUrl: "/Website%20Animation_1382p.mp4",
     },
     {
       title: "Clean Corporate Lunches",
       customer: "Vikram Malhotra, Preet Vihar",
       tag: "Office Subscription",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+      videoUrl: "/Website%20Animation_1382p.mp4",
     },
     {
       title: "Homestyle Family Dining",
       customer: "Dr. Ananya & Rajiv Sharma",
       tag: "Family Meal Plan",
       image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+      videoUrl: "/Website%20Animation_1382p.mp4",
+    },
+    {
+      title: "Student Hostel Favourite",
+      customer: "Aarav Mehta, Vivek Vihar",
+      tag: "Student Plan",
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+      videoUrl: "/Website%20Animation_1382p.mp4",
+    },
+    {
+      title: "Zero-Oil Homestyle Taste",
+      customer: "Meera Nair, Shahdara",
+      tag: "Senior Citizen Plan",
+      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+      videoUrl: "/Website%20Animation_1382p.mp4",
+    },
+    {
+      title: "High-Protein Fitness Meals",
+      customer: "Karan Gill, Krishna Nagar",
+      tag: "Fitness & Gym",
+      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+      videoUrl: "/Website%20Animation_1382p.mp4",
     },
   ];
 
@@ -111,6 +137,17 @@ export default function CustomerReviews({
     setActiveSlide((prev) => (prev - 1 + reviewsToRender.length) % reviewsToRender.length);
   };
 
+  useEffect(() => {
+    if (isPaused || reviewsToRender.length <= 1) return;
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % reviewsToRender.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isPaused, reviewsToRender.length]);
+
+  const totalVideoPages = Math.ceil(videoTestimonials.length / 3);
+  const visibleVideos = videoTestimonials.slice(videoPage * 3, videoPage * 3 + 3);
+
   return (
     <section className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -128,33 +165,70 @@ export default function CustomerReviews({
           </p>
         </div>
 
-        {/* Video Testimonials Strip (3 Video Preview Cards) */}
+        {/* Video Testimonials Strip (3 Video Preview Cards with Hover Play + Pagination) */}
         <div className="mb-14">
           <div className="flex items-center justify-between mb-5">
             <h3 className="font-poppins font-bold text-lg sm:text-xl text-[#402000]">
               🎥 Video Reviews & Daily Experience
             </h3>
-            <span className="text-xs font-medium text-[#806F5C]">Watch Subscriber Stories</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-[#806F5C] hidden sm:inline mr-2">
+                Hover to preview • Watch more
+              </span>
+              <button
+                onClick={() => setVideoPage((prev) => (prev - 1 + totalVideoPages) % totalVideoPages)}
+                className="w-8 h-8 rounded-full border border-[#F0E5CF] bg-white hover:border-[#E87524] text-[#402000] hover:text-[#E87524] flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Previous video testimonials"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => setVideoPage((prev) => (prev + 1) % totalVideoPages)}
+                className="w-8 h-8 rounded-full border border-[#F0E5CF] bg-white hover:border-[#E87524] text-[#402000] hover:text-[#E87524] flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Next video testimonials"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {videoTestimonials.map((v, i) => (
+            {visibleVideos.map((v, i) => (
               <div
-                key={i}
+                key={`${videoPage}-${i}`}
                 onClick={onOpenVideo || onJoin}
+                onMouseEnter={(e) => {
+                  const vid = e.currentTarget.querySelector("video");
+                  if (vid) vid.play().catch(() => {});
+                }}
+                onMouseLeave={(e) => {
+                  const vid = e.currentTarget.querySelector("video");
+                  if (vid) {
+                    vid.pause();
+                    vid.currentTime = 0;
+                  }
+                }}
                 className="group relative rounded-3xl overflow-hidden aspect-[16/10] bg-[#402000] cursor-pointer shadow-md hover:shadow-xl transition-all"
               >
                 <img
                   src={v.image}
                   alt={v.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80"
+                  className="w-full h-full object-cover group-hover:opacity-0 transition-opacity duration-300 opacity-85"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-[#E87524] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <video
+                  src={v.videoUrl}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-200">
+                  <div className="w-12 h-12 rounded-full bg-[#E87524] text-white flex items-center justify-center shadow-lg">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </div>
                 </div>
-                <div className="absolute bottom-4 left-4 right-4 text-white">
+                <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
                   <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F4B000] text-[#402000] px-2 py-0.5 rounded-md inline-block mb-1">
                     {v.tag}
                   </span>
@@ -166,8 +240,12 @@ export default function CustomerReviews({
           </div>
         </div>
 
-        {/* Written Review Carousel Card */}
-        <div className="bg-white rounded-[32px] p-8 sm:p-12 border border-[#F0E5CF] shadow-sm mb-16 relative">
+        {/* Written Review Carousel Card (Auto-plays in sequence, pauses on hover) */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="bg-white rounded-[32px] p-8 sm:p-12 border border-[#F0E5CF] shadow-sm mb-16 relative"
+        >
           <div className="max-w-3xl mx-auto text-center space-y-6">
             {/* 5 Stars */}
             <div className="flex items-center justify-center gap-1.5 text-[#F4B000]">

@@ -77,9 +77,6 @@ export default function DeliveryAreasSection({
                 <h4 className="font-poppins font-bold text-xs sm:text-sm text-[#402000] group-hover:text-[#E87524] transition-colors leading-tight truncate">
                   {hub.name}
                 </h4>
-                <p className="font-poppins font-normal text-[11px] text-[#806F5C] leading-tight mt-0.5 truncate">
-                  {Boolean((hub as any).detail) ? (hub as any).detail : (Boolean((hub as any).zone) ? (hub as any).zone : "Delhi NCR Hub")}
-                </p>
               </div>
             </div>
           ))}

@@ -69,9 +69,19 @@ export default function WhySwitch({ onOpenPlan, cmsContent }: WhySwitchProps) {
             </div>
             
             <div className="pt-4 border-t border-[#F0E5CF]/80">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#806F5C]">
-                <span className="text-[#38864B] font-bold text-sm">✓</span>
-                <span>Zero Commitment • Pause, Skip or Cancel Anytime</span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[#402000]">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[#38864B] font-bold">✓</span>
+                  <span>Zero Commitment</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[#38864B] font-bold">✓</span>
+                  <span>Pause Anytime</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[#38864B] font-bold">✓</span>
+                  <span>Easy Cancellation</span>
+                </div>
               </div>
             </div>
           </div>
