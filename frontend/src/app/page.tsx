@@ -604,13 +604,19 @@ export default function Home() {
         />
 
         {/* 5. Achievements */}
-        <TrustStatistics onSubscribe={() => setShowPlanModal(true)} />
+        <TrustStatistics
+          onSubscribe={() => setShowPlanModal(true)}
+          cmsContent={getSectionFields(5)}
+        />
 
         {/* 6. Target Audience */}
-        <WhoWeServe onExplore={() => setShowPlanModal(true)} />
+        <WhoWeServe
+          onExplore={() => setShowPlanModal(true)}
+          cmsContent={getSectionFields(6)}
+        />
 
         {/* 7. Comparison */}
-        <StrugglesComparison />
+        <StrugglesComparison cmsContent={getSectionFields(7)} />
 
         {/* 8. Packages */}
         <MealPlansSection

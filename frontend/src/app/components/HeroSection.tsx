@@ -14,8 +14,14 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
   const description =
     cmsContent?.description ||
     "Fresh, nutritious and chef-crafted meals tailored to your taste and everyday health goals.";
+  const handwrittenNote =
+    cmsContent?.handwritten_note ||
+    "“Ghar jaisa swaad, har roz fresh & garam”";
   const primaryCta = cmsContent?.cta_primary_text || "Select your Meal Plan";
-  const secondaryCta = cmsContent?.cta_secondary_text || "Watch How It Works";
+  const bgVideoUrl = cmsContent?.bg_video_url || "/hero-bg.mov";
+  const trust1 = cmsContent?.trust_1 || "FSSAI Certified Kitchen";
+  const trust2 = cmsContent?.trust_2 || "Zero Artificial Preservatives";
+  const trust3 = cmsContent?.trust_3 || "Thermal Spill-Proof Packaging";
 
   return (
     <section className="relative bg-[#FFF9EB] text-[#402000] min-h-[85vh] lg:min-h-[90vh] flex items-center pt-8 sm:pt-12 pb-16 lg:pb-20 overflow-hidden border-b border-[#F0E5CF]">
@@ -27,8 +33,8 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
         playsInline
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
       >
-        <source src="/hero-bg.mov" type="video/quicktime" />
-        <source src="/hero-bg.mov" type="video/mp4" />
+        <source src={bgVideoUrl} type="video/quicktime" />
+        <source src={bgVideoUrl} type="video/mp4" />
       </video>
 
       {/* Soft warm overlay only on left side behind text */}
@@ -54,7 +60,7 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
               {description}
             </p>
             <p className="font-['Caveat',cursive] text-2xl sm:text-[26px] text-[#38864B] font-bold mb-7">
-              “Ghar jaisa swaad, har roz fresh &amp; garam”
+              {handwrittenNote}
             </p>
 
             {/* Primary CTA */}
@@ -72,15 +78,15 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4 border-t border-[#F0E5CF]/80 text-xs sm:text-sm font-semibold text-[#000000]">
               <div className="flex items-center gap-2">
                 <span className="text-[#38864B] font-bold text-base">✓</span>
-                <span>FSSAI Certified Kitchen</span>
+                <span>{trust1}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#38864B] font-bold text-base">✓</span>
-                <span>Zero Artificial Preservatives</span>
+                <span>{trust2}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#38864B] font-bold text-base">✓</span>
-                <span>Thermal Spill-Proof Packaging</span>
+                <span>{trust3}</span>
               </div>
             </div>
 

@@ -3,9 +3,15 @@ import { ArrowRight, GraduationCap, Home as HomeIcon, Briefcase, Sparkles, Build
 
 interface WhoWeServeProps {
   onExplore: () => void;
+  cmsContent?: Record<string, string>;
 }
 
-export default function WhoWeServe({ onExplore }: WhoWeServeProps) {
+export default function WhoWeServe({ onExplore, cmsContent }: WhoWeServeProps) {
+  const badge = cmsContent?.badge || "MEALS FOR EVERY LIFESTYLE";
+  const heading = cmsContent?.heading || "Good Food for Every Kind of Day.";
+  const description =
+    cmsContent?.description ||
+    "Whether you're a student living away from home, a busy professional, a growing family or someone who enjoys premium everyday meals, Aroma Bites has meal options designed around your lifestyle. Enjoy freshly prepared food, convenient tiffin delivery and flexible meal subscriptions across our serviceable locations in Delhi NCR.";
   const cards = [
     {
       title: "School & College Students",
@@ -52,16 +58,16 @@ export default function WhoWeServe({ onExplore }: WhoWeServeProps) {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-xs">
-            MEALS FOR EVERY LIFESTYLE
+            {badge}
           </span>
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#806F5C]">
             WHO WE SERVE
           </p>
           <h2 className="font-poppins font-bold text-3xl sm:text-4xl md:text-5xl text-[#402000] tracking-tight mt-2 mb-4">
-            Good Food for Every Kind of Day.
+            {heading}
           </h2>
           <p className="font-poppins font-normal text-sm sm:text-base text-[#806F5C] leading-relaxed">
-            Whether you&apos;re a student living away from home, a busy professional, a growing family or someone who enjoys premium everyday meals, Aroma Bites has meal options designed around your lifestyle. Enjoy freshly prepared food, convenient tiffin delivery and flexible meal subscriptions across our serviceable locations in Delhi NCR.
+            {description}
           </p>
         </div>
 

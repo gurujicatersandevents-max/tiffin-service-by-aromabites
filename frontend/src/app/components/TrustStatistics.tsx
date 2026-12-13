@@ -3,9 +3,15 @@ import { ArrowRight, Clock, ShieldCheck, Star, Award, CheckCircle2 } from "lucid
 
 interface TrustStatisticsProps {
   onSubscribe: () => void;
+  cmsContent?: Record<string, string>;
 }
 
-export default function TrustStatistics({ onSubscribe }: TrustStatisticsProps) {
+export default function TrustStatistics({ onSubscribe, cmsContent }: TrustStatisticsProps) {
+  const eyebrow = cmsContent?.eyebrow || "TRUSTED BY OUR CUSTOMERS";
+  const mainStatNumber = cmsContent?.main_stat_number || "2,576";
+  const mainStatLabel = cmsContent?.main_stat_label || "MEALS SERVED";
+  const supportingText = cmsContent?.supporting_text || "Freshness You Can Count On.";
+  const ctaBtn = cmsContent?.cta_btn || "Subscribe to Our Homely meals.";
   const stats = [
     {
       stat: "99.4%",
@@ -36,20 +42,20 @@ export default function TrustStatistics({ onSubscribe }: TrustStatisticsProps) {
         {/* Eyebrow */}
         <div className="flex justify-center mb-4">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-xs">
-            TRUSTED BY OUR CUSTOMERS
+            {eyebrow}
           </span>
         </div>
 
         {/* Main Prominent Golden Statistic */}
         <div className="my-3">
           <h2 className="font-poppins font-extrabold text-6xl sm:text-7xl md:text-8xl tracking-tight text-[#402000] leading-none">
-            2,576<span className="text-[#E87524]">+</span>
+            {mainStatNumber}<span className="text-[#E87524]">+</span>
           </h2>
           <p className="font-poppins font-bold text-xl sm:text-2xl md:text-3xl uppercase tracking-wider text-[#402000] mt-3">
-            MEALS SERVED
+            {mainStatLabel}
           </p>
           <p className="font-poppins font-semibold text-base sm:text-lg text-[#E87524] mt-1">
-            Freshness You Can Count On.
+            {supportingText}
           </p>
         </div>
 
@@ -87,7 +93,7 @@ export default function TrustStatistics({ onSubscribe }: TrustStatisticsProps) {
             onClick={onSubscribe}
             className="inline-flex items-center gap-2.5 bg-[#E87524] hover:bg-[#d66518] text-white font-poppins font-semibold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-[#E87524]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
           >
-            <span>Subscribe to Our Homely meals.</span>
+            <span>{ctaBtn}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
