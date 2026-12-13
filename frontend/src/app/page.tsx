@@ -539,7 +539,7 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Floating AI Chatbot Assistant (Above WhatsApp) */}
-      <FloatingChatbot onOpenPlan={() => setShowPlanModal(true)} />
+      {/* <FloatingChatbot onOpenPlan={() => setShowPlanModal(true)} /> */}
 
       {/* Floating WhatsApp Contact Button */}
       <a

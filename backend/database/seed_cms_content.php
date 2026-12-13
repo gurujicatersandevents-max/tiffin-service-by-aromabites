@@ -209,7 +209,39 @@ foreach ($sectionContents as $sc) {
     );
 }
 
-// 4. Update delivery areas if needed: ensure 15 areas (Old Seemapuri removed)
+// 4. Update delivery areas if needed: ensure 15 areas (Old Seemapuri removed) & sync custom icons
 DB::table("delivery_areas")->where("name", "like", "%Old Seemapuri%")->delete();
 
-echo "Database successfully enriched with SEO, Content and Testimonials.\n";
+$areaIcons = [
+    "Dilshad Garden" => "/location-icons/dilshad-garden.png",
+    "Dilshad Colony" => "/location-icons/dilshad-colony.png",
+    "New Seemapuri" => "/location-icons/new-seemapuri.png",
+    "Shalimar Garden" => "/location-icons/shalimar-garden-extension-1-and-2.png",
+    "Vivek Vihar" => "/location-icons/vivek-vihar-phase-1-and-2.png",
+    "Jhilmil Colony" => "/location-icons/jhilmil-colony.png",
+    "Jhilmil Ind. Area" => "/location-icons/jhilmil-industrial-area.png",
+    "Jhilmil Industrial Area" => "/location-icons/jhilmil-industrial-area.png",
+    "Tahirpur" => "/location-icons/tahirpur.png",
+    "GTB Enclave" => "/location-icons/gtb-enclave.png",
+    "Sunder Nagri" => "/location-icons/sunder-nagri.png",
+    "Harsh Vihar" => "/location-icons/harsh-vihar.png",
+    "Surajmal Vihar" => "/location-icons/surajmal-vihar.png",
+    "Mansarovar Park" => "/location-icons/mansarovar-park.png",
+    "Shahdara" => "/location-icons/shahdara.png",
+    "Krishna Nagar" => "/location-icons/krishna-nagar.png",
+];
+foreach ($areaIcons as $name => $iconPath) {
+    DB::table("delivery_areas")->where("name", "like", "%{$name}%")->update(["icon" => $iconPath, "updated_at" => now()]);
+}
+
+// 5. Sync Hero CTA text & disable Final CTA section
+DB::table("homepage_content")
+    ->where("section_id", 1)
+    ->where("field_key", "cta_primary_text")
+    ->update(["field_value" => "Select your Meal Plan", "updated_at" => now()]);
+
+DB::table("homepage_sections")
+    ->where("section_key", "final_cta")
+    ->update(["is_active" => 0, "updated_at" => now()]);
+
+echo "Database successfully enriched and synced with latest UI.\n";

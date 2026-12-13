@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, CheckCircle2 } from "lucide-react";
 
 interface FooterProps {
-  onOpenPlan: () => void;
+  onOpenPlan?: () => void;
 }
 
 export default function Footer({ onOpenPlan }: FooterProps) {
@@ -44,7 +44,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/tiffinservices_by_aromabites/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -55,7 +55,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="https://www.facebook.com/"
+                href="https://www.facebook.com/profile.php?id=61596361636639"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -76,11 +76,10 @@ export default function Footer({ onOpenPlan }: FooterProps) {
             <ul className="space-y-2.5 text-sm text-white font-poppins">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link href="#about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="#pricing" className="hover:text-white transition-colors">Explore Menu</Link></li>
-              <li><Link href="#pricing" className="hover:text-white transition-colors">Subscription Plans</Link></li>
-              <li><Link href="#about" className="hover:text-white transition-colors">How It Works</Link></li>
-              <li><Link href="#faq" className="hover:text-white transition-colors">Frequently Asked Questions</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="#pricing" className="hover:text-white transition-colors">Meal Plans</Link></li>
+              <li><Link href="#about" className="hover:text-white transition-colors">Blogs</Link></li>
+              <li><Link href="#about" className="hover:text-white transition-colors">Reviews</Link></li>
+              <li><Link href="#faq" className="hover:text-white transition-colors">FAQ's</Link></li>
             </ul>
           </div>
 
@@ -93,7 +92,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
               <li><button onClick={onOpenPlan} className="hover:text-white transition-colors cursor-pointer">My Account</button></li>
               <li><button onClick={onOpenPlan} className="hover:text-white transition-colors cursor-pointer">Manage Subscription</button></li>
               <li><button onClick={onOpenPlan} className="hover:text-white transition-colors cursor-pointer">Pause Subscription</button></li>
-              <li><Link href="#delivery-areas" className="hover:text-white transition-colors">Delivery Information</Link></li>
+              <li><Link href="#delivery-areas" className="hover:text-white transition-colors">Serviceable Areas</Link></li>
               <li><Link href="/refund-and-cancellation" className="hover:text-white transition-colors">Refund &amp; Cancellation</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Help &amp; Support</Link></li>
             </ul>
@@ -109,8 +108,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
               <li><Link href="#pricing" className="hover:text-white transition-colors">Lunch Tiffin</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Dinner Tiffin</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Pure Veg Tiffin</Link></li>
-              <li><Link href="#pricing" className="hover:text-white transition-colors">Satvik Tiffin</Link></li>
-              <li><Link href="#pricing" className="hover:text-white transition-colors">Monthly Tiffin Plans</Link></li>
+              <li><Link href="#pricing" className="hover:text-white transition-colors">Vrat Meals</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Corporate Tiffin Services</Link></li>
             </ul>
           </div>
@@ -143,7 +141,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
         </div>
 
         {/* 4 Highlights Strip */}
-        <div className="py-6 border-b border-[#76502A] grid grid-cols-2 md:grid-cols-4 gap-4 text-xl font-semibold text-white">
+        <div className="py-6 border-b border-[#76502A] grid grid-cols-2 md:flex md:items-center md:justify-between gap-4 text-sm sm:text-base font-semibold text-white">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#38864B] flex-shrink-0" />
             <span>100% Pure Vegetarian</span>
@@ -160,22 +158,6 @@ export default function Footer({ onOpenPlan }: FooterProps) {
             <CheckCircle2 className="w-4 h-4 text-[#F4B000] flex-shrink-0" />
             <span>Flexible Meal Subscriptions</span>
           </div>
-        </div>
-
-        {/* SEO Info Block: Pure Veg Tiffin Service in Delhi */}
-        <div className="py-6 border-b border-[#76502A] space-y-2">
-          <h5 className="font-poppins font-bold text-xl  text-[#FFC044]">
-            Pure Veg Tiffin Service in Delhi
-          </h5>
-          <p className="font-poppins font-normal text-m text-white leading-relaxed">
-            Looking for a reliable tiffin service in Dilshad Garden?
-          </p>
-          <p className="font-poppins font-normal text-m text-white leading-relaxed">
-            Aroma Bites offers freshly cooked vegetarian breakfast, lunch and dinner with convenient meal subscriptions, a 30-day rotating menu and regular and Satvik meal options.
-          </p>
-          <p className="font-poppins font-medium text-sm text-white">
-            Free delivery on eligible subscriptions within 3 km.
-          </p>
         </div>
 
         {/* Bottom Legal & Navigation Row */}

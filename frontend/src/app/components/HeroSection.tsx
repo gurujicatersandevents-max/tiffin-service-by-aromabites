@@ -19,9 +19,20 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
 
   return (
     <section className="relative bg-[#FFF9EB] text-[#402000] min-h-[85vh] lg:min-h-[90vh] flex items-center pt-8 sm:pt-12 pb-16 lg:pb-20 overflow-hidden border-b border-[#F0E5CF]">
-      {/* Soft warm background gradients */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-gradient-to-bl from-[#F4B000]/15 via-[#E87524]/10 to-transparent rounded-full blur-3xl pointer-events-none -z-0" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#38864B]/10 via-[#F4B000]/10 to-transparent rounded-full blur-3xl pointer-events-none -z-0" />
+      {/* Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+      >
+        <source src="/hero-bg.mov" type="video/quicktime" />
+        <source src="/hero-bg.mov" type="video/mp4" />
+      </video>
+
+      {/* Soft warm overlay only on left side behind text */}
+      <div className="absolute inset-y-0 left-0 w-full lg:w-[1%] bg-gradient-to-r from-[#FFF9EB]/95 via-[#FFF9EB]/75 to-transparent z-0 pointer-events-none" />
 
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-6 sm:py-10">
         <div className="max-w-3xl flex flex-col items-start text-left">
@@ -58,7 +69,7 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
             </div>
 
             {/* Trust highlights below CTAs */}
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4 border-t border-[#F0E5CF]/80 text-xs sm:text-sm font-semibold text-[#806F5C]">
+            <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4 border-t border-[#F0E5CF]/80 text-xs sm:text-sm font-semibold text-[#000000]">
               <div className="flex items-center gap-2">
                 <span className="text-[#38864B] font-bold text-base">✓</span>
                 <span>FSSAI Certified Kitchen</span>

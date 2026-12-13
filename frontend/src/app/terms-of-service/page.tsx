@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Footer from "../components/Footer";
 import { ArrowLeft, FileText, Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -464,42 +465,7 @@ export default function TermsOfServicePage() {
       {/* ========================================================= */}
       {/* FOOTER */}
       {/* ========================================================= */}
-      <footer className="bg-[#2E1B0A] text-white pt-16 pb-12 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between pb-12 border-b border-white/10 gap-8">
-            <div>
-              <img
-                src="/logo.png"
-                alt="AromaBites Logo"
-                className="h-14 sm:h-16 w-auto object-contain mb-3"
-              />
-              <p className="text-sm text-white/70 max-w-sm mt-1">
-                Delicious, chef-curated tiffin subscriptions tailored to your personal fitness &amp; lifestyle goals.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/#pricing"
-                className="inline-flex items-center gap-2 bg-[#F5B318] text-[#2E1B0A] px-6 py-3 rounded-full text-sm font-black hover:bg-[#FFC83B] transition-colors"
-              >
-                <span>Get Started Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4">
-            <p>© {new Date().getFullYear()} AromaBites Tiffin Service. All rights reserved.</p>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms-of-service" className="text-[#F5B318] font-semibold underline">Terms of Service</Link>
-              <Link href="/refund-and-cancellation" className="hover:text-white transition-colors">Refund &amp; Cancellation</Link>
-              <Link href="/contact" className="hover:text-white transition-colors">Contact Support</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );
