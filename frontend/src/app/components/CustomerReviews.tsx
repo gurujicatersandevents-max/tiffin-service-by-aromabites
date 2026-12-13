@@ -149,8 +149,8 @@ export default function CustomerReviews({
   const visibleVideos = videoTestimonials.slice(videoPage * 3, videoPage * 3 + 3);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="reviews" className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
@@ -246,10 +246,17 @@ export default function CustomerReviews({
           onMouseLeave={() => setIsPaused(false)}
           className="bg-gradient-to-br from-[#FFFDF7] via-[#FBE4AC]/35 to-[#FFFDF7] rounded-[32px] p-8 sm:p-12 border border-[#F4B000]/40 shadow-md mb-16 relative overflow-hidden"
         >
+          {/* Decorative oversized quote mark */}
+          <span className="absolute top-4 left-8 font-serif text-7xl sm:text-8xl text-[#E87524]/15 select-none pointer-events-none leading-none">
+            “
+          </span>
           <div
             key={activeSlide}
-            className="max-w-3xl mx-auto text-center space-y-6 animate-[fadeIn_0.45s_ease-out]"
+            className="max-w-3xl mx-auto text-center space-y-6 animate-[fadeIn_0.45s_ease-out] relative z-10"
           >
+            <p className="font-['Caveat',cursive] text-xl text-[#38864B] font-bold">
+              Verified Delhi NCR Subscriber Note
+            </p>
             {/* 5 Stars */}
             <div className="flex items-center justify-center gap-1.5 text-[#F4B000]">
               {[...Array(reviewsToRender[activeSlide]?.rating || 5)].map((_, i) => (

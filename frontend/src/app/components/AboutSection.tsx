@@ -57,9 +57,9 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
 
   return (
     <section id="about" className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          
+
           {/* Left Column (7 cols): Story, Typography & 4 Feature Tiles */}
           <div className="lg:col-span-7 flex flex-col justify-start gap-6">
             <div>
@@ -84,6 +84,9 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
               <div className="space-y-4 font-poppins font-normal text-sm sm:text-base text-[#000000] leading-relaxed mb-2">
                 <p>{descriptionP1}</p>
                 <p>{descriptionP2}</p>
+                <p className="font-['Caveat',cursive] text-2xl text-[#E87524] font-bold pt-1">
+                  — Crafted daily with care, Team Aroma Bites
+                </p>
               </div>
             </div>
 
@@ -92,7 +95,7 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
               {qualityFeatures.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="bg-white p-4 sm:p-5 rounded-2xl border border-[#F0E5CF] shadow-2xs hover:shadow-sm hover:border-[#F4B000]/60 transition-all flex items-center gap-3.5"
+                  className="bg-white p-4 sm:p-5 rounded-2xl border border-[#F0E5CF] shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#E87524]/50 transition-all flex items-center gap-3.5"
                 >
                   <div className="w-10 h-10 rounded-xl bg-[#FFF9EB] flex items-center justify-center text-xl flex-shrink-0">
                     {feat.icon}
@@ -110,7 +113,7 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
           {/* Right Column (5 cols): Dark Brown Promise Card matching left height */}
           <div className="lg:col-span-5 flex">
             <div className="w-full bg-[#321900] text-white rounded-[32px] sm:rounded-[36px] p-8 sm:p-10 flex flex-col justify-between shadow-2xl border-4 border-white relative overflow-hidden">
-              
+
               {/* Subtle warm decorative glow inside card */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#E87524]/20 to-transparent rounded-full blur-2xl pointer-events-none" />
 

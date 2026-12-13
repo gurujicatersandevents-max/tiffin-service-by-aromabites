@@ -31,8 +31,8 @@ export default function TrustStatistics({ onSubscribe }: TrustStatisticsProps) {
 
   return (
     <section className="py-20 lg:py-24 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF] text-center">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Eyebrow */}
         <div className="flex justify-center mb-4">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-xs">
@@ -60,7 +60,7 @@ export default function TrustStatistics({ onSubscribe }: TrustStatisticsProps) {
             return (
               <div
                 key={idx}
-                className="bg-white p-5 sm:p-6 rounded-3xl border border-[#F0E5CF] shadow-xs flex flex-col items-center justify-center group hover:border-[#F4B000]/60 hover:shadow-sm transition-all"
+                className="bg-white p-5 sm:p-6 rounded-3xl border border-[#F0E5CF] shadow-xs flex flex-col items-center justify-center group hover:border-[#E87524]/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#FFF9EB] text-[#E87524] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                   <Icon className="w-5 h-5" />

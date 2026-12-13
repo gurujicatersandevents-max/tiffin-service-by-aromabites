@@ -47,8 +47,8 @@ export default function WhoWeServe({ onExplore }: WhoWeServeProps) {
 
   return (
     <section className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-xs">
@@ -72,7 +72,7 @@ export default function WhoWeServe({ onExplore }: WhoWeServeProps) {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-3xl overflow-hidden border border-[#F0E5CF] shadow-xs hover:shadow-lg hover:border-[#F4B000]/60 transition-all flex flex-col group cursor-pointer"
+                className="bg-white rounded-3xl overflow-hidden border border-[#F0E5CF] shadow-sm hover:shadow-2xl hover:-translate-y-1.5 hover:border-[#E87524]/50 transition-all duration-300 flex flex-col group cursor-pointer"
                 onClick={onExplore}
               >
                 {/* Image Container with Consistent Proportions */}

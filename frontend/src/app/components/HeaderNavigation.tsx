@@ -20,7 +20,7 @@ export default function HeaderNavigation({ onOpenPlan }: HeaderNavigationProps) 
 
   return (
     <header className="sticky top-0 z-40 bg-[#FFF9EB]/95 backdrop-blur-md border-b border-[#F0E5CF] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
         {/* Left: Original Aroma Bites Logo */}
         <div className="flex items-center">
@@ -39,7 +39,7 @@ export default function HeaderNavigation({ onOpenPlan }: HeaderNavigationProps) 
             <a
               key={idx}
               href={link.href}
-              className="font-poppins font-medium text-sm text-[#402000] hover:text-[#E87524] transition-colors"
+              className="font-poppins font-medium text-sm text-[#402000] hover:text-[#E87524] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#E87524] hover:after:w-full after:transition-all after:duration-300"
             >
               {link.label}
             </a>
@@ -52,7 +52,7 @@ export default function HeaderNavigation({ onOpenPlan }: HeaderNavigationProps) 
             onClick={onOpenPlan}
             className="hidden sm:inline-flex items-center gap-2 bg-[#E87524] hover:bg-[#d66518] text-white font-poppins font-semibold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md shadow-[#E87524]/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
           >
-            <span>Create My Personal Plan</span>
+            <span>Select your Meal Plan</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
@@ -92,7 +92,7 @@ export default function HeaderNavigation({ onOpenPlan }: HeaderNavigationProps) 
               }}
               className="w-full inline-flex items-center justify-center gap-2 bg-[#E87524] text-white font-poppins font-semibold text-sm py-3.5 px-6 rounded-full shadow-md"
             >
-              <span>Create My Personal Plan</span>
+              <span>Select your Meal Plan</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

@@ -58,9 +58,9 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
 
   const faqsToRender = (cmsFaqs && cmsFaqs.length > 0)
     ? cmsFaqs.map((f, i) => ({
-        q: `Q${i + 1}. ${f.question}`,
-        a: f.answer,
-      }))
+      q: `Q${i + 1}. ${f.question}`,
+      a: f.answer,
+    }))
     : defaultFaqs;
 
   const displayedFaqs = showAll ? faqsToRender : faqsToRender.slice(0, 5);
@@ -73,8 +73,8 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
 
   return (
     <section id="faq" className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-xs">
@@ -95,11 +95,10 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border overflow-hidden transition-all ${
-                  isOpen
-                    ? "bg-[#FBE4AC]/55 border-[#E87524]/50 shadow-sm"
-                    : "bg-[#FBE4AC]/25 border-[#F4B000]/35 shadow-2xs hover:bg-[#FBE4AC]/45 hover:border-[#E87524]/40"
-                }`}
+                className={`rounded-2xl border overflow-hidden transition-all ${isOpen
+                  ? "bg-[#FBE4AC]/55 border-[#E87524]/50 shadow-sm"
+                  : "bg-[#FBE4AC]/25 border-[#F4B000]/35 shadow-2xs hover:bg-[#FBE4AC]/45 hover:border-[#E87524]/40"
+                  }`}
               >
                 <button
                   onClick={() => toggleIndex(idx)}
@@ -109,11 +108,10 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
                     {faq.q}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                      isOpen
-                        ? "bg-[#E87524] text-white"
-                        : "bg-[#FFF9EB] text-[#402000]"
-                    }`}
+                    className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${isOpen
+                      ? "bg-[#E87524] text-white"
+                      : "bg-[#FFF9EB] text-[#402000]"
+                      }`}
                   >
                     {isOpen ? (
                       <Minus className="w-4 h-4" />

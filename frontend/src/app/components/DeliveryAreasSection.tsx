@@ -47,8 +47,8 @@ export default function DeliveryAreasSection({
 
   return (
     <section id="delivery-areas" className="py-20 lg:py-24 bg-[#FFFDF7] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-xs">
@@ -67,7 +67,7 @@ export default function DeliveryAreasSection({
           {hubsToRender.map((hub, idx) => (
             <div
               key={idx}
-              className="bg-white p-4 sm:p-5 rounded-2xl border border-[#F0E5CF] shadow-2xs hover:shadow-md hover:border-[#F4B000]/60 transition-all flex items-center gap-3 group cursor-pointer"
+              className="bg-white p-4 sm:p-5 rounded-2xl border border-[#F0E5CF] shadow-2xs hover:shadow-lg hover:-translate-y-1 hover:border-[#E87524]/50 transition-all duration-200 flex items-center gap-3 group cursor-pointer"
               onClick={onCheckArea}
             >
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF9EB] group-hover:bg-[#FBE4AC]/70 flex items-center justify-center text-lg sm:text-xl flex-shrink-0 transition-colors">

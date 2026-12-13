@@ -46,11 +46,11 @@ export default function WhySwitch({ onOpenPlan, cmsContent }: WhySwitchProps) {
 
   return (
     <section className="py-20 lg:py-28 bg-[#FFFDF7] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Three-Part Balanced Composition Layout (Equal Height items-stretch) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          
+
           {/* Part 1 (Left: Headline & Description) */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
@@ -67,7 +67,7 @@ export default function WhySwitch({ onOpenPlan, cmsContent }: WhySwitchProps) {
                 {description}
               </p>
             </div>
-            
+
             <div className="pt-5 border-t border-[#F0E5CF]/80">
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 text-xs sm:text-sm font-bold text-[#402000]">
                 <div className="flex items-center gap-1.5">
@@ -111,7 +111,7 @@ export default function WhySwitch({ onOpenPlan, cmsContent }: WhySwitchProps) {
           {/* Part 3 (Right: Orange CTA Box matching left height) */}
           <div className="lg:col-span-3 flex">
             <div className="w-full bg-[#E87524] text-white rounded-[32px] p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
-              
+
               {/* Subtle background decorative shapes */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
 

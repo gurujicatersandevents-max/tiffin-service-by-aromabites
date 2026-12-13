@@ -238,16 +238,16 @@ export default function MealPlansSection({
     selectedMealSlot === "Breakfast"
       ? breakfastPlans
       : selectedMealSlot === "Lunch"
-      ? lunchPlans
-      : selectedMealSlot === "Dinner"
-      ? dinnerPlans
-      : selectedMealSlot === "Lunch"
-      ? lunchPlans
-      : selectedMealSlot === "Dinner"
-      ? dinnerPlans
-      : cmsPlans && cmsPlans.length > 0
-      ? cmsPlans
-      : defaultPlans;
+        ? lunchPlans
+        : selectedMealSlot === "Dinner"
+          ? dinnerPlans
+          : selectedMealSlot === "Lunch"
+            ? lunchPlans
+            : selectedMealSlot === "Dinner"
+              ? dinnerPlans
+              : cmsPlans && cmsPlans.length > 0
+                ? cmsPlans
+                : defaultPlans;
 
   const badge = cmsContent?.badge || "FLEXIBLE DAILY MEAL SUBSCRIPTIONS";
   const heading = cmsContent?.heading || "FIND YOUR PERFECT MEAL PLAN";
@@ -257,8 +257,8 @@ export default function MealPlansSection({
 
   return (
     <section id="pricing" className="py-20 lg:py-28 bg-[#FFFDF7] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-xs">
@@ -284,11 +284,10 @@ export default function MealPlansSection({
                 <button
                   key={slot}
                   onClick={() => onSelectMealSlot(slot)}
-                  className={`font-poppins font-semibold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all cursor-pointer ${
-                    isSelected
-                      ? "bg-[#E87524] text-white shadow-md scale-100"
-                      : "text-[#806F5C] hover:text-[#402000] hover:bg-white/60"
-                  }`}
+                  className={`font-poppins font-semibold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all cursor-pointer ${isSelected
+                    ? "bg-[#E87524] text-white shadow-md scale-100"
+                    : "text-[#806F5C] hover:text-[#402000] hover:bg-white/60"
+                    }`}
                 >
                   {slot} Subscription
                 </button>
@@ -298,28 +297,26 @@ export default function MealPlansSection({
         </div>
 
         {/* 3 Subscription Plan Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {plansToRender.map((plan, idx) => {
             const isFeatured = !!plan.is_popular;
 
             return (
               <div
                 key={idx}
-                className={`rounded-[28px] p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 relative ${
-                  isFeatured
-                    ? "bg-[#321900] text-white shadow-2xl border-2 border-[#F4B000]"
-                    : "bg-white text-[#402000] border border-[#F0E5CF] shadow-sm hover:shadow-xl hover:border-[#F4B000]/60"
-                }`}
+                className={`rounded-[28px] p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 relative ${isFeatured
+                  ? "bg-[#321900] text-white shadow-2xl border-2 border-[#F4B000]"
+                  : "bg-white text-[#402000] border border-[#F0E5CF] shadow-sm hover:shadow-xl hover:border-[#F4B000]/60"
+                  }`}
               >
                 {/* Popular or Highlight Badge */}
                 {plan.badge && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                     <span
-                      className={`font-poppins font-bold text-[11px] uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm ${
-                        isFeatured
-                          ? "bg-[#F4B000] text-[#402000]"
-                          : "bg-[#FFF9EB] text-[#E87524] border border-[#F4B000]/40"
-                      }`}
+                      className={`font-poppins font-bold text-[11px] uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm ${isFeatured
+                        ? "bg-[#F4B000] text-[#402000]"
+                        : "bg-[#FFF9EB] text-[#E87524] border border-[#F4B000]/40"
+                        }`}
                     >
                       {plan.badge}
                     </span>
@@ -329,16 +326,14 @@ export default function MealPlansSection({
                 <div>
                   {/* Plan Name & Tagline */}
                   <h3
-                    className={`font-poppins font-extrabold text-xl sm:text-2xl mb-1 ${
-                      isFeatured ? "text-white" : "text-[#402000]"
-                    }`}
+                    className={`font-poppins font-extrabold text-xl sm:text-2xl mb-1 ${isFeatured ? "text-white" : "text-[#402000]"
+                      }`}
                   >
                     {plan.name}
                   </h3>
                   <p
-                    className={`font-poppins font-normal text-xs mb-6 ${
-                      isFeatured ? "text-[#F0E5CF]" : "text-[#806F5C]"
-                    }`}
+                    className={`font-poppins font-normal text-xs mb-6 ${isFeatured ? "text-[#F0E5CF]" : "text-[#806F5C]"
+                      }`}
                   >
                     {plan.tagline}
                   </p>
@@ -350,9 +345,8 @@ export default function MealPlansSection({
                         ₹{plan.price_per_meal}
                       </span>
                       <span
-                        className={`text-xs font-semibold ${
-                          isFeatured ? "text-[#F0E5CF]" : "text-[#806F5C]"
-                        }`}
+                        className={`text-xs font-semibold ${isFeatured ? "text-[#F0E5CF]" : "text-[#806F5C]"
+                          }`}
                       >
                         / meal
                       </span>
@@ -364,9 +358,8 @@ export default function MealPlansSection({
                     </div>
                     {plan.highlight_label && (
                       <p
-                        className={`text-[11px] font-medium mt-1 ${
-                          isFeatured ? "text-[#F4B000]" : "text-[#38864B]"
-                        }`}
+                        className={`text-[11px] font-medium mt-1 ${isFeatured ? "text-[#F4B000]" : "text-[#38864B]"
+                          }`}
                       >
                         {plan.highlight_label}
                       </p>
@@ -376,9 +369,8 @@ export default function MealPlansSection({
                   {/* Features List */}
                   <div className="space-y-3 mb-8">
                     <p
-                      className={`font-poppins font-bold text-xs uppercase tracking-wider ${
-                        isFeatured ? "text-[#F4B000]" : "text-[#402000]"
-                      }`}
+                      className={`font-poppins font-bold text-xs uppercase tracking-wider ${isFeatured ? "text-[#F4B000]" : "text-[#402000]"
+                        }`}
                     >
                       What's Included:
                     </p>
@@ -390,15 +382,13 @@ export default function MealPlansSection({
                           <li key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm">
                             {isExcluded ? (
                               <XCircle
-                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
-                                  isFeatured ? "text-white/35" : "text-gray-300"
-                                }`}
+                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${isFeatured ? "text-white/35" : "text-gray-300"
+                                  }`}
                               />
                             ) : (
                               <CheckCircle2
-                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
-                                  isFeatured ? "text-[#F4B000]" : "text-[#38864B]"
-                                }`}
+                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${isFeatured ? "text-[#F4B000]" : "text-[#38864B]"
+                                  }`}
                               />
                             )}
                             <span
@@ -408,8 +398,8 @@ export default function MealPlansSection({
                                     ? "text-white/40"
                                     : "text-gray-400"
                                   : isFeatured
-                                  ? "text-white/95 font-medium"
-                                  : "text-[#402000] font-medium"
+                                    ? "text-white/95 font-medium"
+                                    : "text-[#402000] font-medium"
                               }
                             >
                               {cleanText}
@@ -424,11 +414,10 @@ export default function MealPlansSection({
                 {/* Plan Action CTA */}
                 <button
                   onClick={() => onSelectPlan(plan.name)}
-                  className={`w-full py-4 rounded-full font-poppins font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer ${
-                    isFeatured
-                      ? "bg-[#E87524] hover:bg-[#cf6217] text-white"
-                      : "bg-[#FFF9EB] hover:bg-[#E87524] text-[#402000] hover:text-white border border-[#F0E5CF] hover:border-[#E87524]"
-                  }`}
+                  className={`w-full py-4 rounded-full font-poppins font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer ${isFeatured
+                    ? "bg-[#E87524] hover:bg-[#cf6217] text-white"
+                    : "bg-[#FFF9EB] hover:bg-[#E87524] text-[#402000] hover:text-white border border-[#F0E5CF] hover:border-[#E87524]"
+                    }`}
                 >
                   <span>Select {plan.name}</span>
                   <ArrowRight className="w-4 h-4" />

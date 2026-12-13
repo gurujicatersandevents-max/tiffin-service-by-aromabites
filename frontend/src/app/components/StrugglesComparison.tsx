@@ -58,8 +58,8 @@ export default function StrugglesComparison() {
 
   return (
     <section className="py-20 lg:py-28 bg-[#FFFDF7] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3.5 shadow-xs">
@@ -75,7 +75,7 @@ export default function StrugglesComparison() {
 
         {/* Two-Column Comparison Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          
+
           {/* LEFT SIDE — EVERYDAY FOOD STRUGGLES (Subtle Peach/Red Background) */}
           <div className="bg-[#FCE4DD] rounded-3xl p-6 sm:p-8 md:p-10 border border-[#F3BEB0] shadow-sm flex flex-col justify-between">
             <div>
