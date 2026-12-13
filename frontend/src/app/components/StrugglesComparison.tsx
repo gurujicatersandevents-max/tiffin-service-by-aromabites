@@ -77,7 +77,7 @@ export default function StrugglesComparison() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           
           {/* LEFT SIDE — EVERYDAY FOOD STRUGGLES (Subtle Peach/Red Background) */}
-          <div className="bg-[#FFF2EE] rounded-3xl p-6 sm:p-8 md:p-10 border border-[#F8D5CB] shadow-sm flex flex-col justify-between">
+          <div className="bg-[#FCE4DD] rounded-3xl p-6 sm:p-8 md:p-10 border border-[#F3BEB0] shadow-sm flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 bg-[#FCE2DB] text-[#C0392B] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-8">
                 <Frown className="w-4 h-4 text-[#C0392B]" />
@@ -105,7 +105,7 @@ export default function StrugglesComparison() {
           </div>
 
           {/* RIGHT SIDE — THE AROMA BITES DIFFERENCE (Soft Green Background) */}
-          <div className="bg-[#F0F7F2] rounded-3xl p-6 sm:p-8 md:p-10 border border-[#D3E9D9] shadow-sm flex flex-col justify-between">
+          <div className="bg-[#E2F2E7] rounded-3xl p-6 sm:p-8 md:p-10 border border-[#B8DEC4] shadow-sm flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 bg-[#DDF0E3] text-[#38864B] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-8">
                 <Sparkles className="w-4 h-4 text-[#38864B]" />

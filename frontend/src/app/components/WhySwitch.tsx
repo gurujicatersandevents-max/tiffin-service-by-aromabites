@@ -68,8 +68,8 @@ export default function WhySwitch({ onOpenPlan, cmsContent }: WhySwitchProps) {
               </p>
             </div>
             
-            <div className="pt-4 border-t border-[#F0E5CF]/80">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[#402000]">
+            <div className="pt-5 border-t border-[#F0E5CF]/80">
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 text-xs sm:text-sm font-bold text-[#402000]">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[#38864B] font-bold">✓</span>
                   <span>Zero Commitment</span>

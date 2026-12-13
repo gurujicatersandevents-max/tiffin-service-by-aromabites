@@ -25,10 +25,10 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-6 sm:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          
+
           {/* Left Column: Headline, Description & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
+
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 bg-[#FBE4AC] text-[#402000] border border-[#F4B000]/50 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#E87524]" />

@@ -13,7 +13,6 @@ import MealPlansSection from "./components/MealPlansSection";
 import CustomerReviews from "./components/CustomerReviews";
 import FaqSection from "./components/FaqSection";
 import DeliveryAreasSection from "./components/DeliveryAreasSection";
-import FinalCtaSection from "./components/FinalCtaSection";
 import Footer from "./components/Footer";
 import FloatingChatbot from "./components/FloatingChatbot";
 import { leadService, homeService } from "../lib/services";
@@ -153,7 +152,12 @@ export default function Home() {
   });
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    if (name === "packageSelection") {
+      setFormData({ ...formData, packageSelection: value, combo: value });
+    } else {
+      setFormData({ ...formData, [name]: value });
+    }
   };
 
   const handleFormSubmit = async (e: React.FormEvent) => {
@@ -633,9 +637,6 @@ export default function Home() {
           cmsFaqs={cmsData?.faqs}
           cmsContent={getSectionFields(10)}
         />
-
-        {/* 11. Final CTA */}
-        <FinalCtaSection onOpenPlan={() => setShowPlanModal(true)} />
       </main>
 
       <Footer onOpenPlan={() => setShowPlanModal(true)} />
@@ -865,13 +866,30 @@ export default function Home() {
                         onChange={handleFormChange}
                         className="w-full bg-[#3E2511] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B318]"
                       >
-                        <option value="Breakfast">Breakfast</option>
-                        <option value="Lunch">Lunch</option>
-                        <option value="Dinner">Dinner</option>
-                        <option value="Breakfast + Lunch + Dinner">Breakfast + Lunch + Dinner</option>
-                        <option value="Breakfast + Lunch">Breakfast + Lunch</option>
-                        <option value="Lunch + Dinner">Lunch + Dinner</option>
-                        <option value="Breakfast + Dinner">Breakfast + Dinner</option>
+                        {formData.packageSelection === "Breakfast" && (
+                          <>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Breakfast + Lunch">Breakfast + Lunch</option>
+                            <option value="Breakfast + Dinner">Breakfast + Dinner</option>
+                            <option value="Breakfast + Lunch + Dinner">Breakfast + Lunch + Dinner</option>
+                          </>
+                        )}
+                        {formData.packageSelection === "Lunch" && (
+                          <>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Breakfast + Lunch">Breakfast + Lunch</option>
+                            <option value="Lunch + Dinner">Lunch + Dinner</option>
+                            <option value="Breakfast + Lunch + Dinner">Breakfast + Lunch + Dinner</option>
+                          </>
+                        )}
+                        {formData.packageSelection === "Dinner" && (
+                          <>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Breakfast + Dinner">Breakfast + Dinner</option>
+                            <option value="Lunch + Dinner">Lunch + Dinner</option>
+                            <option value="Breakfast + Lunch + Dinner">Breakfast + Lunch + Dinner</option>
+                          </>
+                        )}
                       </select>
                     </div>
                   </div>

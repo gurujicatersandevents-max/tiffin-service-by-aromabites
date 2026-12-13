@@ -207,7 +207,7 @@ export default function CustomerReviews({
                     vid.currentTime = 0;
                   }
                 }}
-                className="group relative rounded-3xl overflow-hidden aspect-[16/10] bg-[#402000] cursor-pointer shadow-md hover:shadow-xl transition-all"
+                className="group relative rounded-3xl overflow-hidden aspect-[16/10] bg-[#402000] cursor-pointer shadow-md hover:shadow-2xl hover:-translate-y-1.5 hover:scale-[1.02] hover:ring-2 hover:ring-[#E87524]/70 transition-all duration-300"
               >
                 <img
                   src={v.image}
@@ -240,13 +240,16 @@ export default function CustomerReviews({
           </div>
         </div>
 
-        {/* Written Review Carousel Card (Auto-plays in sequence, pauses on hover) */}
+        {/* Written Review Carousel Card (Auto-plays in sequence with smooth slide, warm themed card) */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="bg-white rounded-[32px] p-8 sm:p-12 border border-[#F0E5CF] shadow-sm mb-16 relative"
+          className="bg-gradient-to-br from-[#FFFDF7] via-[#FBE4AC]/35 to-[#FFFDF7] rounded-[32px] p-8 sm:p-12 border border-[#F4B000]/40 shadow-md mb-16 relative overflow-hidden"
         >
-          <div className="max-w-3xl mx-auto text-center space-y-6">
+          <div
+            key={activeSlide}
+            className="max-w-3xl mx-auto text-center space-y-6 animate-[fadeIn_0.45s_ease-out]"
+          >
             {/* 5 Stars */}
             <div className="flex items-center justify-center gap-1.5 text-[#F4B000]">
               {[...Array(reviewsToRender[activeSlide]?.rating || 5)].map((_, i) => (
@@ -310,12 +313,12 @@ export default function CustomerReviews({
           {statistics.map((s, idx) => (
             <div
               key={idx}
-              className="bg-white/80 p-5 rounded-2xl border border-[#F0E5CF] text-center"
+              className="bg-[#321900] p-5 rounded-2xl border border-[#F4B000]/30 text-center shadow-sm hover:-translate-y-1 transition-transform"
             >
-              <div className="font-poppins font-black text-2xl sm:text-3xl text-[#E87524] mb-1">
+              <div className="font-poppins font-black text-2xl sm:text-3xl text-[#F4B000] mb-1">
                 {s.stat}
               </div>
-              <p className="font-poppins font-medium text-xs text-[#806F5C]">
+              <p className="font-poppins font-medium text-xs text-white/85">
                 {s.label}
               </p>
             </div>

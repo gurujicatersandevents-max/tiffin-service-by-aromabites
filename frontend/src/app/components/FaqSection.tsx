@@ -95,7 +95,11 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-[#F0E5CF] overflow-hidden shadow-2xs hover:border-[#F4B000]/60 transition-colors"
+                className={`rounded-2xl border overflow-hidden transition-all ${
+                  isOpen
+                    ? "bg-[#FBE4AC]/55 border-[#E87524]/50 shadow-sm"
+                    : "bg-[#FBE4AC]/25 border-[#F4B000]/35 shadow-2xs hover:bg-[#FBE4AC]/45 hover:border-[#E87524]/40"
+                }`}
               >
                 <button
                   onClick={() => toggleIndex(idx)}

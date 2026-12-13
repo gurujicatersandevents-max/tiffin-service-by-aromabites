@@ -298,17 +298,17 @@ export default function MealPlansSection({
         </div>
 
         {/* 3 Subscription Plan Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-6xl mx-auto">
           {plansToRender.map((plan, idx) => {
             const isFeatured = !!plan.is_popular;
 
             return (
               <div
                 key={idx}
-                className={`rounded-[32px] p-8 flex flex-col justify-between transition-all duration-300 relative ${
+                className={`rounded-[28px] p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 relative ${
                   isFeatured
-                    ? "bg-[#321900] text-white shadow-2xl border-4 border-[#F4B000] scale-[1.02] md:-translate-y-2"
-                    : "bg-white text-[#402000] border border-[#F0E5CF] shadow-xs hover:shadow-lg"
+                    ? "bg-[#321900] text-white shadow-2xl border-2 border-[#F4B000]"
+                    : "bg-white text-[#402000] border border-[#F0E5CF] shadow-sm hover:shadow-xl hover:border-[#F4B000]/60"
                 }`}
               >
                 {/* Popular or Highlight Badge */}
@@ -405,11 +405,11 @@ export default function MealPlansSection({
                               className={
                                 isExcluded
                                   ? isFeatured
-                                    ? "text-white/40 line-through"
-                                    : "text-gray-400 line-through"
+                                    ? "text-white/40"
+                                    : "text-gray-400"
                                   : isFeatured
-                                  ? "text-white/90"
-                                  : "text-[#806F5C]"
+                                  ? "text-white/95 font-medium"
+                                  : "text-[#402000] font-medium"
                               }
                             >
                               {cleanText}

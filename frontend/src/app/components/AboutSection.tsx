@@ -129,17 +129,17 @@ export default function AboutSection({ onOpenPlan, cmsContent }: AboutSectionPro
                   We care about what goes into your meals. From carefully selected ingredients and freshly prepared vegetables to thoughtfully planned recipes, we pay attention to the details that make everyday food better.
                 </p>
 
-                {/* 3 Core Promise Rows */}
+                {/* 3 Core Promise Rows (Single-line side-by-side) */}
                 <div className="space-y-3 pt-2">
                   {promiseStats.map((stat, idx) => (
                     <div
                       key={idx}
-                      className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col gap-1 backdrop-blur-xs"
+                      className="bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 backdrop-blur-xs"
                     >
-                      <span className="font-poppins font-bold text-xs sm:text-sm text-[#F4B000]">
+                      <span className="font-poppins font-medium text-xs sm:text-sm text-white/90">
                         {stat.label}
                       </span>
-                      <span className="font-poppins font-medium text-xs text-white/80 leading-snug">
+                      <span className="font-poppins font-bold text-xs sm:text-sm text-[#F4B000] whitespace-nowrap">
                         {stat.detail}
                       </span>
                     </div>
