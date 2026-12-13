@@ -110,7 +110,7 @@ export default function WhySwitch({ onOpenPlan, cmsContent }: WhySwitchProps) {
 
           {/* Part 3 (Right: Orange CTA Box matching left height) */}
           <div className="lg:col-span-3 flex">
-            <div className="w-full bg-[#E87524] text-white rounded-[32px] p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
+            <div className="w-full bg-gradient-to-br from-[#E87524] to-[#d96214] text-white rounded-[32px] p-6 sm:p-8 flex flex-col justify-between border-2 border-[#F4B000] ring-4 ring-[#FBE4AC]/60 shadow-2xl relative overflow-hidden">
 
               {/* Subtle background decorative shapes */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />

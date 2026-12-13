@@ -61,14 +61,14 @@ export default function StrugglesComparison() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-5xl mx-auto mb-16">
           <span className="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3.5 shadow-xs">
             COMPARISON
           </span>
           <h2 className="font-poppins font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[48px] text-[#402000] tracking-tight uppercase lg:whitespace-nowrap">
             A BETTER WAY TO EAT EVERY DAY
           </h2>
-          <p className="font-poppins font-normal text-sm sm:text-base text-[#806F5C] mt-3">
+          <p className="font-poppins font-normal text-sm sm:text-base text-[#806F5C] mt-3 max-w-2xl mx-auto">
             See how Aroma Bites transforms your daily meal routine from a hassle into a delightful experience.
           </p>
         </div>

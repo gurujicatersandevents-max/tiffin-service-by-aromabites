@@ -11,37 +11,37 @@ export default function WhoWeServe({ onExplore }: WhoWeServeProps) {
       title: "School & College Students",
       desc: "Affordable, freshly prepared daily meals for students who need convenient, wholesome food between classes, studies and campus life.",
       icon: GraduationCap,
-      image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80",
+      image: "/who-we-serve/college-school.jpg",
     },
     {
       title: "Small Family Meals",
       desc: "Delicious everyday meals for small families looking for convenient, freshly prepared food without the daily cooking hassle.",
       icon: HomeIcon,
-      image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=600&q=80",
+      image: "/who-we-serve/small-family-meals.jpg",
     },
     {
       title: "Working Professionals",
       desc: "Save time with convenient daily lunch and dinner subscriptions designed to fit around busy office schedules and work routines.",
       icon: Briefcase,
-      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80",
+      image: "/who-we-serve/working-professional.jpg",
     },
     {
       title: "Bachelors & PG Residents",
       desc: "Enjoy convenient, hygienic and delicious everyday meals without worrying about grocery shopping, cooking or daily food arrangements.",
       icon: Sparkles,
-      image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",
+      image: "/who-we-serve/pg-hostel.jpg",
     },
     {
       title: "Corporate Tiffin Services",
       desc: "Convenient office meal solutions for teams and workplaces looking for organised daily lunch delivery and reliable food arrangements.",
       icon: Building2,
-      image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80",
+      image: "/who-we-serve/corporate-tiffin-services.jpg",
     },
     {
       title: "Premium Meal Plans",
       desc: "For those who appreciate elevated everyday dining, enjoy thoughtfully curated meals featuring quality ingredients, delicious combinations and a premium food experience.",
       icon: Crown,
-      image: "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=600&q=80",
+      image: "/who-we-serve/premium-meal-plans.jpg",
     },
   ];
 

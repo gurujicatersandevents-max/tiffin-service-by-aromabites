@@ -252,15 +252,12 @@ export default function CustomerReviews({
           </span>
           <div
             key={activeSlide}
-            className="max-w-3xl mx-auto text-center space-y-6 animate-[fadeIn_0.45s_ease-out] relative z-10"
+            className="max-w-3xl mx-auto text-center space-y-6 animate-[fadeIn_0.30s_ease-out] relative z-10"
           >
-            <p className="font-['Caveat',cursive] text-xl text-[#38864B] font-bold">
-              Verified Delhi NCR Subscriber Note
-            </p>
             {/* 5 Stars */}
             <div className="flex items-center justify-center gap-1.5 text-[#F4B000]">
               {[...Array(reviewsToRender[activeSlide]?.rating || 5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-current" />
+                <Star key={i} className="w-10 h-10 fill-current" />
               ))}
             </div>
 

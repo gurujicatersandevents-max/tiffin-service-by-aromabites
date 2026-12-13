@@ -20,15 +20,12 @@ export default function Footer({ onOpenPlan }: FooterProps) {
               <img
                 src="/logo.png"
                 alt="Aroma Bites Logo"
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-20 sm:h-24 w-auto object-contain"
               />
             </Link>
 
             <div>
-              <span className="inline-block bg-[#38864B] text-white font-poppins font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-                PURE VEG TIFFIN SERVICES
-              </span>
-              <p className="font-poppins font-normal text-xs sm:text-sm text-[#D8D7C3] leading-relaxed">
+              <p className="font-poppins font-normal text-sm text-white leading-relaxed">
                 Your trusted destination for freshly prepared, home-style vegetarian meals in Delhi. Enjoy convenient breakfast, lunch and dinner subscriptions with regular and Satvik meal options.
               </p>
             </div>
@@ -76,7 +73,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
             <h4 className="font-poppins font-bold text-sm text-[#FFC044] uppercase tracking-wider mb-4">
               Quick Links
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#D8D7C3] font-poppins">
+            <ul className="space-y-2.5 text-sm text-white font-poppins">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link href="#about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Explore Menu</Link></li>
@@ -92,7 +89,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
             <h4 className="font-poppins font-bold text-sm text-[#FFC044] uppercase tracking-wider mb-4">
               Customer Support
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#D8D7C3] font-poppins">
+            <ul className="space-y-2.5 text-sm text-white font-poppins">
               <li><button onClick={onOpenPlan} className="hover:text-white transition-colors cursor-pointer">My Account</button></li>
               <li><button onClick={onOpenPlan} className="hover:text-white transition-colors cursor-pointer">Manage Subscription</button></li>
               <li><button onClick={onOpenPlan} className="hover:text-white transition-colors cursor-pointer">Pause Subscription</button></li>
@@ -107,7 +104,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
             <h4 className="font-poppins font-bold text-sm text-[#FFC044] uppercase tracking-wider mb-4">
               Our Tiffin Services
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#D8D7C3] font-poppins">
+            <ul className="space-y-2.5 text-sm text-white font-poppins">
               <li><Link href="#pricing" className="hover:text-white transition-colors">Breakfast Tiffin</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Lunch Tiffin</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Dinner Tiffin</Link></li>
@@ -123,7 +120,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
             <h4 className="font-poppins font-bold text-sm text-[#FFC044] uppercase tracking-wider mb-4">
               Contact Us
             </h4>
-            <ul className="space-y-3 text-xs text-[#D8D7C3] font-poppins">
+            <ul className="space-y-3 text-sm text-white font-poppins">
               <li className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#F4B000] flex-shrink-0 mt-0.5" />
                 <span>Dilshad Garden, Delhi – 110095, India</span>
@@ -146,7 +143,7 @@ export default function Footer({ onOpenPlan }: FooterProps) {
         </div>
 
         {/* 4 Highlights Strip */}
-        <div className="py-6 border-b border-[#76502A] grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold text-[#D8D7C3]">
+        <div className="py-6 border-b border-[#76502A] grid grid-cols-2 md:grid-cols-4 gap-4 text-xl font-semibold text-white">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#38864B] flex-shrink-0" />
             <span>100% Pure Vegetarian</span>
@@ -167,19 +164,22 @@ export default function Footer({ onOpenPlan }: FooterProps) {
 
         {/* SEO Info Block: Pure Veg Tiffin Service in Delhi */}
         <div className="py-6 border-b border-[#76502A] space-y-2">
-          <h5 className="font-poppins font-bold text-xs sm:text-sm text-[#FFC044]">
+          <h5 className="font-poppins font-bold text-xl  text-[#FFC044]">
             Pure Veg Tiffin Service in Delhi
           </h5>
-          <p className="font-poppins font-normal text-xs text-[#D8D7C3] leading-relaxed">
-            Looking for a reliable tiffin service in Dilshad Garden? Aroma Bites offers freshly cooked vegetarian breakfast, lunch and dinner with convenient meal subscriptions, a 28-day rotating menu and regular and Satvik meal options.
+          <p className="font-poppins font-normal text-m text-white leading-relaxed">
+            Looking for a reliable tiffin service in Dilshad Garden?
           </p>
-          <p className="font-poppins font-medium text-xs text-white/80">
-            • Free delivery on eligible subscriptions within 3 km.
+          <p className="font-poppins font-normal text-m text-white leading-relaxed">
+            Aroma Bites offers freshly cooked vegetarian breakfast, lunch and dinner with convenient meal subscriptions, a 30-day rotating menu and regular and Satvik meal options.
+          </p>
+          <p className="font-poppins font-medium text-sm text-white">
+            Free delivery on eligible subscriptions within 3 km.
           </p>
         </div>
 
         {/* Bottom Legal & Navigation Row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4 font-poppins font-normal">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-sm text-white gap-4 font-poppins font-normal">
           <p>© {new Date().getFullYear()} Aroma Bites Tiffin Service. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-6">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
