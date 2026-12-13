@@ -84,6 +84,33 @@ if (DB::table("testimonials")->count() == 0) {
 
 // 3. Ensure all section contents exist
 $sectionContents = [
+    // 1. Hero
+    [
+        "section_id" => 1,
+        "field_key" => "handwritten_note",
+        "field_value" => "“Ghar jaisa swaad, har roz fresh & garam”",
+    ],
+    [
+        "section_id" => 1,
+        "field_key" => "bg_video_url",
+        "field_value" => "/hero-bg.mov",
+    ],
+    [
+        "section_id" => 1,
+        "field_key" => "trust_1",
+        "field_value" => "FSSAI Certified Kitchen",
+    ],
+    [
+        "section_id" => 1,
+        "field_key" => "trust_2",
+        "field_value" => "Zero Artificial Preservatives",
+    ],
+    [
+        "section_id" => 1,
+        "field_key" => "trust_3",
+        "field_value" => "Thermal Spill-Proof Packaging",
+    ],
+
     // 2. Locations
     [
         "section_id" => 2,
@@ -116,38 +143,65 @@ $sectionContents = [
         "field_value" => "Check My Location Availability",
     ],
 
+    // 5. Trust Statistics
+    [
+        "section_id" => 5,
+        "field_key" => "eyebrow",
+        "field_value" => "TRUSTED BY OUR CUSTOMERS",
+    ],
+    [
+        "section_id" => 5,
+        "field_key" => "main_stat_number",
+        "field_value" => "2,576",
+    ],
+    [
+        "section_id" => 5,
+        "field_key" => "main_stat_label",
+        "field_value" => "MEALS SERVED",
+    ],
+    [
+        "section_id" => 5,
+        "field_key" => "supporting_text",
+        "field_value" => "Freshness You Can Count On.",
+    ],
+    [
+        "section_id" => 5,
+        "field_key" => "cta_btn",
+        "field_value" => "Subscribe to Our Homely meals.",
+    ],
+
     // 6. Who we serve
     [
         "section_id" => 6,
         "field_key" => "badge",
-        "field_value" => "DESIGNED FOR YOUR ROUTINE",
+        "field_value" => "MEALS FOR EVERY LIFESTYLE",
     ],
     [
         "section_id" => 6,
         "field_key" => "heading",
-        "field_value" => "Who We Serve",
+        "field_value" => "Good Food for Every Kind of Day.",
     ],
     [
         "section_id" => 6,
         "field_key" => "description",
-        "field_value" => "Wholesome, home-style tiffin solutions crafted for professionals, students, families and seniors.",
+        "field_value" => "Whether you're a student living away from home, a busy professional, a growing family or someone who enjoys premium everyday meals, Aroma Bites has meal options designed around your lifestyle. Enjoy freshly prepared food, convenient tiffin delivery and flexible meal subscriptions across our serviceable locations in Delhi NCR.",
     ],
 
     // 7. Struggles vs Aroma Bites
     [
         "section_id" => 7,
         "field_key" => "badge",
-        "field_value" => "THE BETTER WAY",
+        "field_value" => "COMPARISON",
     ],
     [
         "section_id" => 7,
         "field_key" => "heading",
-        "field_value" => "The Everyday Food Struggle vs Aroma Bites",
+        "field_value" => "A BETTER WAY TO EAT EVERY DAY",
     ],
     [
         "section_id" => 7,
         "field_key" => "subheading",
-        "field_value" => "See how switching to planned home-style meals elevates your daily health and peace of mind.",
+        "field_value" => "See how Aroma Bites transforms your daily meal routine from a hassle into a delightful experience.",
     ],
 
     // 8. Plans section
@@ -243,5 +297,17 @@ DB::table("homepage_content")
 DB::table("homepage_sections")
     ->where("section_key", "final_cta")
     ->update(["is_active" => 0, "updated_at" => now()]);
+
+// 6. Sync Why Switch CTA button
+DB::table("homepage_content")->updateOrInsert(
+    ["section_id" => 4, "field_key" => "cta_btn"],
+    ["field_value" => "BOOK NOW →", "state" => "published", "updated_at" => now()]
+);
+
+// 7. Sync Company Profile working hours
+DB::table("company_profiles")->where("id", 1)->update([
+    "working_hours" => "Mon – Sun: 6 AM – 8 PM",
+    "updated_at" => now(),
+]);
 
 echo "Database successfully enriched and synced with latest UI.\n";
