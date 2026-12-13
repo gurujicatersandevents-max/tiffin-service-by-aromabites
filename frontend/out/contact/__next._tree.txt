@@ -1,5 +1,0 @@
-:HL["/_next/static/css/7e67d3f4ef5a2bcc.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap","style"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"contact","h":96,"c":"$Q2"}]]
-0:{"b":"PwxjgImRx53fapZ99Cp1t","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
