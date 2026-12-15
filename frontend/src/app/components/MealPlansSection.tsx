@@ -256,7 +256,11 @@ export default function MealPlansSection({
     "Explore affordable and personalised tiffin subscription plans from Aroma Bites. Whether you need breakfast, lunch or dinner, choose a meal plan that fits your taste, routine and nutrition goals.";
 
   return (
-    <section id="pricing" className="py-20 lg:py-28 bg-[#FFFDF7] text-[#402000] border-b border-[#F0E5CF]">
+    <section
+      id="pricing"
+      className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center py-20 lg:py-28 bg-[#FFFDF7] bg-cover bg-center bg-no-repeat text-[#402000] border-b border-[#F0E5CF]"
+      style={{ backgroundImage: "url('/meal-plan-subscription.png')" }}
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}

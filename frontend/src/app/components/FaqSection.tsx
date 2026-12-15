@@ -8,13 +8,11 @@ interface FaqSectionProps {
 }
 
 export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
-  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [showAll, setShowAll] = useState(false);
 
   const toggleIndex = (idx: number) => {
-    setOpenIndices((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setOpenIndex((prev) => (prev === idx ? null : idx));
   };
 
   const defaultFaqs = [
@@ -72,8 +70,12 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
     "Everything you need to know about our daily meal delivery, ingredients, subscription management and packaging.";
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="faq"
+      className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center py-20 lg:py-28 bg-[#FFF9EB] bg-cover bg-center bg-no-repeat text-[#402000] border-b border-[#F0E5CF]"
+      style={{ backgroundImage: "url('/faq.jpeg')" }}
+    >
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -91,14 +93,15 @@ export default function FaqSection({ cmsFaqs, cmsContent }: FaqSectionProps) {
         {/* FAQs Accordion List */}
         <div className="space-y-3.5 mb-10">
           {displayedFaqs.map((faq, idx) => {
-            const isOpen = openIndices.includes(idx);
+            const isOpen = openIndex === idx;
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border overflow-hidden transition-all ${isOpen
-                  ? "bg-[#FBE4AC]/55 border-[#E87524]/50 shadow-sm"
-                  : "bg-[#FBE4AC]/25 border-[#F4B000]/35 shadow-2xs hover:bg-[#FBE4AC]/45 hover:border-[#E87524]/40"
-                  }`}
+                className={`rounded-2xl border-2 overflow-hidden transition-all bg-white ${
+                  isOpen
+                    ? "border-[#E87524]/60 shadow-md"
+                    : "border-[#F0E5CF] shadow-2xs hover:border-[#F4B000]/60"
+                }`}
               >
                 <button
                   onClick={() => toggleIndex(idx)}

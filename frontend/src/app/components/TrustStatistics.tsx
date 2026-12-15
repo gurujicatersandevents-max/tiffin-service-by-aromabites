@@ -36,7 +36,10 @@ export default function TrustStatistics({ onSubscribe, cmsContent }: TrustStatis
   ];
 
   return (
-    <section className="py-20 lg:py-24 bg-[#FFF9EB] text-[#402000] border-b border-[#F0E5CF] text-center">
+    <section
+      className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center py-20 lg:py-24 bg-[#FFF9EB] bg-cover bg-center bg-no-repeat text-[#402000] border-b border-[#F0E5CF] text-center"
+      style={{ backgroundImage: "url('/meals-served.png')" }}
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Eyebrow */}

@@ -24,21 +24,18 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
   const trust3 = cmsContent?.trust_3 || "Thermal Spill-Proof Packaging";
 
   return (
-    <section className="relative bg-[#FFF9EB] text-[#402000] min-h-[85vh] lg:min-h-[90vh] flex items-center pt-8 sm:pt-12 pb-16 lg:pb-20 overflow-hidden border-b border-[#F0E5CF]">
+    <section className="relative bg-[#FFF9EB] text-[#402000] h-[95vh] lg:h-[100vh] flex items-center pt-20 pb-16 lg:pb-20 overflow-hidden border-b border-[#F0E5CF]">
       {/* Background Video */}
       <video
         autoPlay
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+        className="absolute inset-0 w-full h-[95vh] lg:h-[100vh] object-cover z-0 pointer-events-none"
       >
         <source src={bgVideoUrl} type="video/quicktime" />
         <source src={bgVideoUrl} type="video/mp4" />
       </video>
-
-      {/* Soft warm overlay only on left side behind text */}
-      <div className="absolute inset-y-0 left-0 w-full lg:w-[1%] bg-gradient-to-r from-[#FFF9EB]/95 via-[#FFF9EB]/75 to-transparent z-0 pointer-events-none" />
 
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-6 sm:py-10">
         <div className="max-w-3xl flex flex-col items-start text-left">
@@ -56,7 +53,7 @@ export default function HeroSection({ onOpenPlan, onOpenVideo, cmsContent }: Her
             </h1>
 
             {/* Description */}
-            <p className="font-poppins font-normal text-base sm:text-lg text-[#5C4A38] max-w-xl leading-relaxed mb-4">
+            <p className="font-poppins font-normal text-base sm:text-lg text-[#000000] max-w-xl leading-relaxed mb-4">
               {description}
             </p>
             <p className="font-['Caveat',cursive] text-2xl sm:text-[26px] text-[#38864B] font-bold mb-7">

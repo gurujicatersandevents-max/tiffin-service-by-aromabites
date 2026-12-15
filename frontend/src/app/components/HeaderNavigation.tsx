@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 
@@ -8,6 +8,16 @@ interface HeaderNavigationProps {
 
 export default function HeaderNavigation({ onOpenPlan }: HeaderNavigationProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { label: "Home", href: "#" },
@@ -19,7 +29,13 @@ export default function HeaderNavigation({ onOpenPlan }: HeaderNavigationProps) 
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFF9EB]/95 backdrop-blur-md border-b border-[#F0E5CF] transition-all">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#FFF9EB]/95 backdrop-blur-md border-b border-[#F0E5CF] shadow-sm"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
         {/* Left: Original Aroma Bites Logo */}
