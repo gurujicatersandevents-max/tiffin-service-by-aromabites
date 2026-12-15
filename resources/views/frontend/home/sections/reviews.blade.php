@@ -223,7 +223,6 @@
                         <img
                             src="{{ $avatar }}"
                             alt="{{ $rev->customer_name }}"
-                            loading="lazy"
                             class="w-12 h-12 rounded-full object-cover border-2 border-[#E87524]"
                         >
                         <div class="text-left">

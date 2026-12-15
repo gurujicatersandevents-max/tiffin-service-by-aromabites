@@ -23,7 +23,7 @@
         <!-- Main Prominent Statistic -->
         <div class="my-3">
             <h2 class="font-poppins font-extrabold text-6xl sm:text-7xl md:text-8xl tracking-tight text-[#402000] leading-none">
-                {{ $mainStatNumber }}<span class="text-[#E87524]">+</span>
+                {{ rtrim($mainStatNumber, '+') }}<span class="text-[#E87524]">+</span>
             </h2>
             <p class="font-poppins font-bold text-xl sm:text-2xl md:text-3xl uppercase tracking-wider text-[#402000] mt-3">
                 {{ $mainStatLabel }}
