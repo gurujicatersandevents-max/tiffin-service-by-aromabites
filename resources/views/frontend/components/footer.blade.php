@@ -22,6 +22,10 @@
                     <img
                         src="{{ $logoSrc }}"
                         alt="Aroma Bites Logo"
+                        width="166"
+                        height="96"
+                        loading="lazy"
+                        decoding="async"
                         class="h-20 sm:h-24 w-auto object-contain"
                     >
                 </a>

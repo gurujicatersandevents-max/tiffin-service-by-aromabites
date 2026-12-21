@@ -84,7 +84,10 @@
                             <img
                                 src="{{ asset(ltrim($iconPath, '/')) }}"
                                 alt="{{ $hub->name }}"
+                                width="56"
+                                height="56"
                                 loading="lazy"
+                                decoding="async"
                                 class="w-full h-full object-contain scale-[1.48]"
                             >
                         @else

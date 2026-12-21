@@ -24,6 +24,9 @@
                 <img
                     src="{{ $logoSrc }}"
                     alt="Aroma Bites Logo"
+                    width="90"
+                    height="52"
+                    fetchpriority="high"
                     class="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-105"
                 >
             </a>

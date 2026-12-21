@@ -16,42 +16,9 @@
     const preloader = document.getElementById('aroma-preloader');
     if (!preloader) return;
 
-    const bar = document.getElementById('preloader-bar');
-    const pct = document.getElementById('preloader-pct');
-
-    // Skip animation immediately if returning with flash/validation feedback
-    if (preloader.dataset.skip === 'true') {
-      preloader.classList.add('hidden');
-      return;
-    }
-
-    let progress = 10;
-    const step = () => {
-      progress = Math.min(100, progress + Math.floor(Math.random() * 18) + 12);
-      if (bar) bar.style.width = progress + '%';
-      if (pct) pct.textContent = progress + '%';
-
-      if (progress >= 100) {
-        setTimeout(() => {
-          preloader.style.opacity = '0';
-          setTimeout(() => preloader.classList.add('hidden'), 350);
-        }, 180);
-      } else {
-        setTimeout(step, 140);
-      }
-    };
-
-    window.addEventListener('load', () => {
-      progress = 100;
-      if (bar) bar.style.width = '100%';
-      if (pct) pct.textContent = '100%';
-      setTimeout(() => {
-        preloader.style.opacity = '0';
-        setTimeout(() => preloader.classList.add('hidden'), 350);
-      }, 220);
-    });
-
-    setTimeout(step, 120);
+    // Immediately hide preloader once DOM is interactive to avoid blocking LCP / Speed Index
+    preloader.style.opacity = '0';
+    preloader.classList.add('hidden');
   }
 
   /* =========================================================

@@ -74,7 +74,10 @@
                         <img
                             src="{{ asset($card['image']) }}"
                             alt="{{ $card['title'] }}"
+                            width="600"
+                            height="375"
                             loading="lazy"
+                            decoding="async"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
                         <div class="absolute top-4 left-4 w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-md text-[#E87524] flex items-center justify-center shadow-md">

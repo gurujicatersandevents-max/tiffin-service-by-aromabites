@@ -18,7 +18,7 @@
         <div class="bg-white p-6 rounded-3xl border border-[#F0E5CF] shadow-xs">
             <h3 class="text-base font-extrabold text-[#402000] mb-4">📍 Add / Edit Delivery Hub</h3>
 
-            <form action="/admin/delivery-areas/save" method="POST" class="space-y-4">
+            <form action="/admin/delivery-areas/save" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <input type="hidden" name="id" id="area_id" value="">
 
@@ -37,10 +37,12 @@
                     <input type="text" name="detail" id="area_detail" placeholder="Metro Hub, Sec 1 & 2, etc." class="w-full bg-[#FFFDF7] border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000]">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-[#806F5C] mb-1">Emoji / Icon</label>
-                        <input type="text" name="icon" id="area_icon" value="🏡" class="w-full bg-[#FFFDF7] border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000]">
+                        <label class="block text-xs font-bold text-[#806F5C] mb-1">Icon Image Upload</label>
+                        <input type="file" name="icon_file" accept="image/*" class="w-full text-xs text-[#806F5C] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#E87524] file:text-white hover:file:bg-[#d66518] cursor-pointer">
+                        <input type="hidden" name="icon" id="area_icon" value="🏡">
+                        <p class="text-[10px] text-[#806F5C] mt-1">Upload PNG/JPG/WebP icon (keeps existing icon if empty).</p>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-[#806F5C] mb-1">Sort Order</label>

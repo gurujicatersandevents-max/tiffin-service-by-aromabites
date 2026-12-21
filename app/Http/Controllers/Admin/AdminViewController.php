@@ -163,6 +163,19 @@ class AdminViewController extends Controller
         return view('admin.website', compact('sections', 'activeSection', 'contents', 'cards', 'selectedSectionId'));
     }
 
+    private function storeUploadedFile(\Illuminate\Http\UploadedFile $file, string $folder): string
+    {
+        $folder = trim($folder, '/');
+        $targetDir = public_path('uploads/' . $folder);
+        if (!is_dir($targetDir)) {
+            @mkdir($targetDir, 0755, true);
+        }
+        $safeName = preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+        $filename = time() . '_' . $safeName;
+        $file->move($targetDir, $filename);
+        return '/uploads/' . $folder . '/' . $filename;
+    }
+
     public function saveCard(Request $request)
     {
         $request->validate([
@@ -171,19 +184,31 @@ class AdminViewController extends Controller
             'card_type' => 'nullable|string|max:50',
             'description' => 'nullable|string|max:2000',
             'icon' => 'nullable|string|max:100',
+            'icon_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,svg|max:10240',
             'badge' => 'nullable|string|max:50',
             'image_url' => 'nullable|string|max:255',
+            'image_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,svg,mp4,mov,webm|max:51200',
             'sort_order' => 'nullable|integer',
         ]);
+
+        $imageUrl = $request->image_url;
+        if ($request->hasFile('image_file')) {
+            $imageUrl = $this->storeUploadedFile($request->file('image_file'), 'cards');
+        }
+
+        $iconValue = $request->icon;
+        if ($request->hasFile('icon_file')) {
+            $iconValue = $this->storeUploadedFile($request->file('icon_file'), 'cards');
+        }
 
         $data = [
             'section_id' => (int) $request->section_id,
             'card_type' => $request->card_type ?: 'feature_card',
             'title' => trim($request->title),
             'description' => $request->description,
-            'icon' => $request->icon,
+            'icon' => $iconValue,
             'badge' => $request->badge,
-            'image_url' => $request->image_url,
+            'image_url' => $imageUrl,
             'sort_order' => (int) ($request->sort_order ?? 0),
             'is_active' => $request->has('is_active') ? 1 : 0,
             'updated_at' => now(),
@@ -226,6 +251,21 @@ class AdminViewController extends Controller
                 'updated_at' => now(),
             ]);
         }
+
+        if ($request->hasFile('field_files')) {
+            foreach ($request->file('field_files') as $fieldId => $file) {
+                if (!$file) continue;
+                $request->validate([
+                    "field_files.$fieldId" => 'file|mimes:jpg,jpeg,png,webp,svg,mp4,mov,webm,ogg|max:51200',
+                ]);
+                $uploadedPath = $this->storeUploadedFile($file, 'cms');
+                DB::table('homepage_content')->where('id', $fieldId)->where('section_id', $id)->update([
+                    'field_value' => $uploadedPath,
+                    'updated_at' => now(),
+                ]);
+            }
+        }
+
         return back()->with('success', 'Section content fields updated successfully!');
     }
 
@@ -235,12 +275,18 @@ class AdminViewController extends Controller
             'section_id' => 'required',
             'field_key' => 'required|string',
             'field_value' => 'nullable|string',
+            'field_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,svg,mp4,mov,webm,ogg|max:51200',
         ]);
+
+        $value = $request->field_value ?? '';
+        if ($request->hasFile('field_file')) {
+            $value = $this->storeUploadedFile($request->file('field_file'), 'cms');
+        }
 
         DB::table('homepage_content')->insert([
             'section_id' => $request->section_id,
             'field_key' => trim($request->field_key),
-            'field_value' => $request->field_value ?? '',
+            'field_value' => $value,
             'state' => 'published',
             'created_at' => now(),
             'updated_at' => now(),
@@ -270,7 +316,13 @@ class AdminViewController extends Controller
         $request->validate([
             'page_route' => 'required|string',
             'meta_title' => 'required|string',
+            'og_image_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,svg|max:10240',
         ]);
+
+        $ogImage = $request->og_image;
+        if ($request->hasFile('og_image_file')) {
+            $ogImage = $this->storeUploadedFile($request->file('og_image_file'), 'seo');
+        }
 
         if ($request->has('id') && $request->id) {
             DB::table('seo_settings')->where('id', $request->id)->update([
@@ -278,7 +330,7 @@ class AdminViewController extends Controller
                 'meta_title' => $request->meta_title,
                 'meta_description' => $request->meta_description,
                 'meta_keywords' => $request->meta_keywords,
-                'og_image' => $request->og_image,
+                'og_image' => $ogImage,
                 'updated_at' => now(),
             ]);
             return back()->with('success', 'SEO settings updated successfully!');
@@ -288,7 +340,7 @@ class AdminViewController extends Controller
                 'meta_title' => $request->meta_title,
                 'meta_description' => $request->meta_description,
                 'meta_keywords' => $request->meta_keywords,
-                'og_image' => $request->og_image,
+                'og_image' => $ogImage,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -313,13 +365,21 @@ class AdminViewController extends Controller
 
     public function saveDeliveryArea(Request $request)
     {
-        $request->validate(['name' => 'required|string']);
+        $request->validate([
+            'name' => 'required|string',
+            'icon_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,svg|max:10240',
+        ]);
+
+        $iconValue = $request->icon ?? '📍';
+        if ($request->hasFile('icon_file')) {
+            $iconValue = $this->storeUploadedFile($request->file('icon_file'), 'locations');
+        }
 
         $data = [
             'name' => $request->name,
             'zone' => $request->zone ?? 'East Delhi',
             'detail' => $request->detail,
-            'icon' => $request->icon ?? '📍',
+            'icon' => $iconValue,
             'is_active' => $request->has('is_active') ? 1 : 0,
             'sort_order' => (int)$request->sort_order,
             'updated_at' => now(),
@@ -546,12 +606,18 @@ class AdminViewController extends Controller
             'working_hours' => 'nullable|string|max:100',
             'tagline' => 'nullable|string|max:255',
             'logo_url' => 'nullable|string|max:255',
+            'logo_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,svg|max:10240',
             'facebook_url' => 'nullable|string|max:255',
             'instagram_url' => 'nullable|string|max:255',
             'twitter_url' => 'nullable|string|max:255',
         ]);
 
         $existing = DB::table('company_profiles')->where('id', 1)->first();
+
+        $logoUrl = $request->filled('logo_url') ? $request->logo_url : ($existing->logo_url ?? '/logo.png');
+        if ($request->hasFile('logo_file')) {
+            $logoUrl = $this->storeUploadedFile($request->file('logo_file'), 'brand');
+        }
 
         $payload = [
             'company_name' => $request->company_name,
@@ -562,7 +628,7 @@ class AdminViewController extends Controller
             'leads_email' => $request->leads_email ?? ($existing->leads_email ?? ''),
             'address' => $request->address ?? ($existing->address ?? ''),
             'working_hours' => $request->working_hours ?? ($existing->working_hours ?? ''),
-            'logo_url' => $request->filled('logo_url') ? $request->logo_url : ($existing->logo_url ?? '/logo.png'),
+            'logo_url' => $logoUrl,
             'facebook_url' => $request->has('facebook_url') ? $request->facebook_url : ($existing->facebook_url ?? null),
             'instagram_url' => $request->has('instagram_url') ? $request->instagram_url : ($existing->instagram_url ?? null),
             'twitter_url' => $request->has('twitter_url') ? $request->twitter_url : ($existing->twitter_url ?? null),

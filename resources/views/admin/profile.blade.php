@@ -11,7 +11,7 @@
     </div>
 
     <div class="bg-white rounded-3xl border border-[#F0E5CF] p-8 shadow-xs max-w-3xl">
-        <form action="/admin/company-profile" method="POST" class="space-y-5">
+        <form action="/admin/company-profile" method="POST" enctype="multipart/form-data" class="space-y-5">
             @csrf
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -51,8 +51,10 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#402000] mb-2">Logo URL</label>
-                    <input type="text" name="logo_url" value="{{ $profile->logo_url ?? '/logo.png' }}" class="w-full bg-[#FFFDF7] border border-[#F0E5CF] rounded-xl px-4 py-2.5 text-xs text-[#402000] font-mono">
+                    <label class="block text-xs font-bold text-[#402000] mb-2">Brand Logo Upload</label>
+                    <input type="file" name="logo_file" accept="image/*" class="w-full text-xs text-[#806F5C] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#E87524] file:text-white hover:file:bg-[#d66518] cursor-pointer">
+                    <input type="hidden" name="logo_url" value="{{ $profile->logo_url ?? '/logo.png' }}">
+                    <p class="text-[10px] text-[#806F5C] mt-1">Current: <span class="font-mono">{{ $profile->logo_url ?? '/logo.png' }}</span></p>
                 </div>
 
                 <div>

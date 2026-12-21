@@ -19,6 +19,8 @@
         loop
         muted
         playsinline
+        preload="metadata"
+        aria-hidden="true"
         class="absolute inset-0 w-full h-[95vh] lg:h-[100vh] object-cover z-0 pointer-events-none"
     >
         <source src="{{ $bgVideoUrl }}" type="video/quicktime">

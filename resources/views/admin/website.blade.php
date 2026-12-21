@@ -75,7 +75,7 @@
                     <h3 class="text-sm font-extrabold text-[#402000] mb-2">➕ Add New Content Field</h3>
                     <p class="text-[11px] text-[#806F5C] mb-4">Add a new text field or notice string for this section.</p>
 
-                    <form action="/admin/website/content-field/add" method="POST" class="space-y-3">
+                    <form action="/admin/website/content-field/add" method="POST" enctype="multipart/form-data" class="space-y-3">
                         @csrf
                         <input type="hidden" name="section_id" value="{{ $activeSection->id }}">
                         
@@ -85,8 +85,13 @@
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Field Value</label>
+                            <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Field Value (or upload Image/Video below)</label>
                             <textarea name="field_value" rows="2" placeholder="Text content here..." class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000]"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Upload Image / Video (optional)</label>
+                            <input type="file" name="field_file" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg" class="w-full text-xs text-[#806F5C] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-[#E87524] file:text-white cursor-pointer">
                         </div>
 
                         <button type="submit" class="w-full bg-[#E87524] hover:bg-[#cf6217] text-white text-xs font-bold py-2 rounded-xl transition-all shadow-md">
@@ -110,7 +115,7 @@
                     </div>
 
                     @if(count($contents) > 0)
-                        <form action="/admin/website/content/{{ $activeSection->id }}" method="POST" class="space-y-5">
+                        <form action="/admin/website/content/{{ $activeSection->id }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                             @csrf
                             
                             @foreach($contents as $item)
@@ -127,7 +132,16 @@
                                         </button>
                                     </div>
 
-                                    @if(strlen($item->field_value) > 80 || in_array($item->field_key, ['description', 'description_p1', 'description_p2', 'supporting_text', 'notice_text']))
+                                    @php
+                                        $isMediaField = preg_match('/(image|video|logo|banner|bg_)/i', (string) $item->field_key);
+                                    @endphp
+                                    @if($isMediaField)
+                                        <div class="space-y-2">
+                                            <input type="file" name="field_files[{{ $item->id }}]" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg" class="w-full text-xs text-[#806F5C] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#E87524] file:text-white hover:file:bg-[#d66518] cursor-pointer">
+                                            <input type="hidden" name="fields[{{ $item->id }}]" value="{{ $item->field_value }}">
+                                            <p class="text-[10px] text-[#806F5C] font-mono">Current: {{ $item->field_value ?: 'None' }}</p>
+                                        </div>
+                                    @elseif(strlen($item->field_value) > 80 || in_array($item->field_key, ['description', 'description_p1', 'description_p2', 'supporting_text', 'notice_text']))
                                         <textarea name="fields[{{ $item->id }}]" rows="3" class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000] leading-relaxed focus:ring-2 focus:ring-[#E87524]">{{ $item->field_value }}</textarea>
                                     @else
                                         <input type="text" name="fields[{{ $item->id }}]" value="{{ $item->field_value }}" class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000] font-medium focus:ring-2 focus:ring-[#E87524]">
@@ -161,7 +175,7 @@
                         </span>
                     </div>
 
-                    <form action="/admin/website/cards/save" method="POST" class="p-4 rounded-2xl bg-[#FFFDF7] border border-[#F0E5CF] space-y-3">
+                    <form action="/admin/website/cards/save" method="POST" enctype="multipart/form-data" class="p-4 rounded-2xl bg-[#FFFDF7] border border-[#F0E5CF] space-y-3">
                         @csrf
                         <input type="hidden" name="section_id" value="{{ $activeSection->id }}">
                         <input type="hidden" name="id" id="card_id" value="">
@@ -183,16 +197,18 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Icon / Emoji</label>
-                                <input type="text" name="icon" id="card_icon" placeholder="🌱" class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000]">
+                                <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Icon Upload (optional)</label>
+                                <input type="file" name="icon_file" accept="image/*" class="w-full text-[11px] text-[#806F5C] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-[#402000] file:text-white cursor-pointer">
+                                <input type="hidden" name="icon" id="card_icon" value="">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Badge</label>
                                 <input type="text" name="badge" id="card_badge" placeholder="Optional badge" class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000]">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Image URL</label>
-                                <input type="text" name="image_url" id="card_image_url" placeholder="/assets/images/..." class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-2 text-xs text-[#402000]">
+                                <label class="block text-[11px] font-bold text-[#806F5C] mb-1">Image / Video Upload</label>
+                                <input type="file" name="image_file" accept="image/*,video/mp4,video/quicktime,video/webm" class="w-full text-[11px] text-[#806F5C] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-[#E87524] file:text-white cursor-pointer">
+                                <input type="hidden" name="image_url" id="card_image_url" value="">
                             </div>
                         </div>
 

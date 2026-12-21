@@ -166,7 +166,8 @@
                                 muted
                                 loop
                                 playsinline
-                                preload="metadata"
+                                preload="none"
+                                aria-hidden="true"
                                 class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                             ></video>
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>

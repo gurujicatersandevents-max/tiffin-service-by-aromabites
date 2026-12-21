@@ -71,10 +71,8 @@
                 <div class="p-3.5 bg-[#FFFDF7] rounded-2xl border border-[#F0E5CF] space-y-2">
                     <label class="block text-xs font-bold text-[#402000]">📸 Customer Photo / Avatar</label>
                     <input type="file" name="avatar_file" accept="image/*" class="w-full text-xs text-[#806F5C] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#E87524] file:text-white hover:file:bg-[#d66518] cursor-pointer">
-                    <div class="pt-1">
-                        <label class="block text-[10px] text-[#806F5C] mb-0.5">Or Paste Photo URL:</label>
-                        <input type="text" name="avatar_url" id="test_avatar" placeholder="https://..." class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-1.5 text-xs text-[#402000]">
-                    </div>
+                    <input type="hidden" name="avatar_url" id="test_avatar" value="">
+                    <p class="text-[10px] text-[#806F5C]">Upload JPG/PNG/WebP photo (existing photo is kept if empty).</p>
                 </div>
 
                 <!-- Video Upload Section -->
@@ -86,10 +84,8 @@
                             <label class="block text-[10px] text-[#806F5C] mb-0.5">Video Title / Topic:</label>
                             <input type="text" name="video_title" id="test_video_title" placeholder="e.g. Daily Healthy Living" class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-1.5 text-xs text-[#402000]">
                         </div>
-                        <div>
-                            <label class="block text-[10px] text-[#806F5C] mb-0.5">Or Paste Video URL (MP4 / MOV / Cloud):</label>
-                            <input type="text" name="video_url" id="test_video_url" placeholder="/assets/videos/hero-bg.mov or URL" class="w-full bg-white border border-[#F0E5CF] rounded-xl px-3 py-1.5 text-xs text-[#402000]">
-                        </div>
+                        <input type="hidden" name="video_url" id="test_video_url" value="">
+                        <p class="text-[10px] text-[#806F5C]">Upload MP4/MOV/WebM video (existing video is kept if empty).</p>
                     </div>
                 </div>
 
