@@ -1,6 +1,6 @@
 @php
     $sid = $sectionsByKey['hero']->id ?? 1;
-    $eyebrow = \App\Services\CmsService::field($content, $sid, 'eyebrow', 'HEALTHY TIFFIN');
+    $eyebrow = \App\Services\CmsService::field($content, $sid, 'eyebrow', 'VEG TIFFIN');
     $heading1 = \App\Services\CmsService::field($content, $sid, 'heading_line1', 'PERSONALISED');
     $heading2 = \App\Services\CmsService::field($content, $sid, 'heading_line2', 'MEAL PLANS');
     $description = \App\Services\CmsService::field($content, $sid, 'description', 'Fresh, nutritious and chef-crafted meals tailored to your taste and everyday health goals.');

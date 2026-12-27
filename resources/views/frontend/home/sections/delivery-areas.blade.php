@@ -77,9 +77,9 @@
                 @endphp
                 <div
                     data-open-plan
-                    class="bg-white p-4 sm:p-5 rounded-2xl border border-[#F0E5CF] shadow-2xs hover:shadow-lg hover:-translate-y-1 hover:border-[#E87524]/50 transition-all duration-200 flex items-center gap-3 group cursor-pointer"
+                    class="bg-white p-4 sm:p-5 rounded-2xl border border-[#F0E5CF] shadow-2xs hover:shadow-lg hover:-translate-y-1 hover:border-[#E87524]/50 transition-all duration-200 flex items-center justify-center sm:justify-start gap-3 group cursor-pointer"
                 >
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <div class="hidden sm:flex w-12 h-12 sm:w-14 sm:h-14 items-center justify-center flex-shrink-0 overflow-hidden">
                         @if ($iconPath)
                             <img
                                 src="{{ asset(ltrim($iconPath, '/')) }}"
@@ -94,8 +94,8 @@
                             <span class="text-lg sm:text-xl">{{ $hub->icon ?? '📍' }}</span>
                         @endif
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <h4 class="font-poppins font-bold text-xs sm:text-sm text-[#402000] group-hover:text-[#E87524] transition-colors leading-tight truncate">
+                    <div class="min-w-0 flex-1 text-center sm:text-left">
+                        <h4 class="font-poppins font-bold text-xs sm:text-sm text-[#402000] group-hover:text-[#E87524] transition-colors leading-tight sm:truncate">
                             {{ $hub->name }}
                         </h4>
                     </div>

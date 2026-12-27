@@ -18,8 +18,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
 
             <!-- Part 1 (Left: Headline & Description) -->
-            <div class="lg:col-span-5 flex flex-col justify-between">
-                <div>
+            <div class="lg:col-span-5 flex flex-col justify-between text-center">
+                <div class="flex flex-col items-center">
                     <span class="inline-block bg-[#FBE4AC] border border-[#F4B000]/50 text-[#402000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3.5 shadow-xs">
                         {{ $eyebrow }}
                     </span>
@@ -35,7 +35,7 @@
                 </div>
 
                 <div class="pt-5 border-t border-[#F0E5CF]/80">
-                    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 text-xs sm:text-sm font-bold text-[#402000]">
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-bold text-[#402000]">
                         <div class="flex items-center gap-1.5">
                             <span class="text-[#38864B] font-bold">✓</span>
                             <span>Zero Commitment</span>
@@ -101,10 +101,10 @@
 
             <!-- Part 3 (Right: Orange CTA Box) -->
             <div class="lg:col-span-3 flex">
-                <div class="w-full bg-gradient-to-br from-[#E87524] to-[#d96214] text-white rounded-[32px] p-6 sm:p-8 flex flex-col justify-between border-2 border-[#F4B000] ring-4 ring-[#FBE4AC]/60 shadow-2xl relative overflow-hidden">
+                <div class="w-full bg-gradient-to-br from-[#E87524] to-[#d96214] text-white rounded-[32px] p-6 sm:p-8 flex flex-col justify-between text-center border-2 border-[#F4B000] ring-4 ring-[#FBE4AC]/60 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
 
-                    <div class="relative z-10 space-y-4">
+                    <div class="relative z-10 space-y-4 flex flex-col items-center">
                         <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg">✨</div>
                         <h3 class="font-poppins font-extrabold text-xl sm:text-2xl text-white leading-tight">{{ $ctaTitle }}</h3>
                         <p class="font-poppins font-normal text-xs sm:text-sm text-white/90 leading-relaxed">{{ $ctaDesc }}</p>

@@ -26,7 +26,7 @@
 
             <!-- Left Column (7 cols): Story, Typography & 4 Feature Tiles -->
             <div class="lg:col-span-7 flex flex-col justify-start gap-6">
-                <div>
+                <div class="text-center flex flex-col items-center">
                     <div class="inline-flex items-center gap-2 bg-[#FBE4AC] text-[#402000] border border-[#F4B000]/50 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
                         <svg class="w-3.5 h-3.5 text-[#E87524]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/></svg>
                         <span>{{ $eyebrow }}</span>

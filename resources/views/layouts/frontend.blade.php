@@ -42,6 +42,21 @@
     </script>
 
     <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGCQKPT6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZC5FTBX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
 </head>
 <body class="min-h-screen bg-[#FFF9EB] text-[#402000] font-poppins selection:bg-[#F4B000] selection:text-[#402000] overflow-x-clip">
     @yield('preloader')
