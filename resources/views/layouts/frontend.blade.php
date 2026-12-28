@@ -8,7 +8,11 @@
     <meta name="keywords" content="{{ $seo->meta_keywords ?? 'tiffin service delhi, pure veg tiffin, dilshad garden tiffin, aromabites' }}">
     <meta name="robots" content="{{ $seo->robots ?? 'index, follow' }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicon_io/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon_io/favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicon_io/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('assets/images/favicon_io/site.webmanifest') }}">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
