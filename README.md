@@ -1,39 +1,45 @@
-# Tiffin Service by Aromabites
+# Aroma Bites — Unified Laravel Monolithic Application
 
-Full-stack application for Tiffin Service by Aromabites with separate backend and frontend architectures.
+Unified **PHP 8.2 / Laravel 8.83.27 / MySQL** monolithic application combining the public Aroma Bites Tiffin Service website (Laravel Blade + Tailwind CSS + lightweight Vanilla JS) and the Admin CMS panel (`/admin`) into a single codebase.
 
-## Project Structure
+## Tech Stack
 
-```
-tiffin-service-by-aromabites/
-├── frontend/             # Next.js (TypeScript, Tailwind CSS, App Router)
-│   ├── src/
-│   │   └── app/          # App router pages & layouts
-│   ├── public/           # Static assets
-│   ├── package.json      # Frontend dependencies
-│   └── README.md
-│
-└── backend/              # Python (FastAPI, Uvicorn, Pydantic)
-    ├── app/
-    │   └── main.py       # FastAPI application & API endpoints
-    ├── requirements.txt  # Python dependencies
-    ├── venv/             # Virtual environment
-    └── README.md
-```
+- **Backend & Server-Side Rendering**: PHP 8.2, Laravel Framework 8.83.27
+- **Database**: MySQL (`aroma_b_tiffin`)
+- **Public Frontend**: Laravel Blade views (`resources/views/frontend/`), Tailwind CSS, Poppins / Caveat / Playfair Display typography, Vanilla JS (`public/assets/js/app.js`)
+- **Admin CMS**: Session-authenticated Laravel Blade CMS (`resources/views/admin/`) with 15-minute inactivity timeout, CSRF protection, rate-limited login, and validated media uploads
+- **Backward Compatibility**: Existing Sanctum / REST API routes in `routes/api.php` remain available for external integrations
 
-## Getting Started
+## Public Routes
 
-### 1. Frontend (Next.js)
+- `GET /` — Complete 10-section landing page + Preloader + Personal Plan Enquiry Modal + Video Modal
+- `POST /enquiry/plan` — Native form submission saving plan leads directly to MySQL `leads`
+- `GET /contact` — Contact Us, Customer Assistance cards, Grievance Redressal & Enquiry Form
+- `POST /contact/submit` — Native form submission saving contact leads directly to MySQL `leads`
+- `GET /privacy-policy` — Privacy Policy
+- `GET /refund-and-cancellation` — Refund & Cancellation Policy
+- `GET /terms-of-service` — Terms of Service
+
+## Local Development Setup
+
 ```bash
-cd frontend
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) to view the web app.
+# 1. Configure environment
+cp .env.example .env
+# Update DB_DATABASE, DB_USERNAME, DB_PASSWORD in .env
 
-### 2. Backend (Python / FastAPI)
-```bash
-cd backend
-source venv/bin/activate
-uvicorn app.main:app --reload --port 8000
+# 2. Install PHP dependencies (if vendor/ is not present)
+composer install
+
+# 3. Run pending schema-sync migrations (non-destructive)
+php artisan migrate
+
+# 4. Clear caches and start the Laravel development server
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+php artisan serve --host=127.0.0.1 --port=8000
 ```
-Open [http://localhost:8000/docs](http://localhost:8000/docs) for the interactive Swagger API documentation.
+
+Visit:
+- Public Website: `http://127.0.0.1:8000/`
+- Admin CMS: `http://127.0.0.1:8000/admin/login`
