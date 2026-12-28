@@ -7,6 +7,7 @@ use App\Http\Requests\StoreContactLeadRequest;
 use App\Services\CmsService;
 use App\Services\LeadService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -72,5 +73,32 @@ class PageController extends Controller
                 'meta_description' => 'Terms and conditions governing Aroma Bites daily tiffin subscriptions, delivery guidelines, and customer conduct.',
             ]),
         ]);
+    }
+
+    public function sitemap(): Response
+    {
+        $lastmod = now()->toAtomString();
+        $urls = [
+            ['loc' => route('home'), 'changefreq' => 'daily', 'priority' => '1.0'],
+            ['loc' => route('contact'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => route('privacy'), 'changefreq' => 'yearly', 'priority' => '0.5'],
+            ['loc' => route('refund'), 'changefreq' => 'yearly', 'priority' => '0.5'],
+            ['loc' => route('terms'), 'changefreq' => 'yearly', 'priority' => '0.5'],
+        ];
+
+        $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+        $xml .= "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+        foreach ($urls as $item) {
+            $loc = htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8');
+            $xml .= "  <url>\n";
+            $xml .= "    <loc>{$loc}</loc>\n";
+            $xml .= "    <lastmod>{$lastmod}</lastmod>\n";
+            $xml .= "    <changefreq>{$item['changefreq']}</changefreq>\n";
+            $xml .= "    <priority>{$item['priority']}</priority>\n";
+            $xml .= "  </url>\n";
+        }
+        $xml .= "</urlset>\n";
+
+        return response($xml, 200)->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }

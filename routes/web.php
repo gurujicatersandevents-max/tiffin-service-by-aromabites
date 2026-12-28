@@ -24,6 +24,7 @@ Route::post('/contact/submit', [PageController::class, 'submitContact'])
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy');
 Route::get('/refund-and-cancellation', [PageController::class, 'refundAndCancellation'])->name('refund');
 Route::get('/terms-of-service', [PageController::class, 'termsOfService'])->name('terms');
+Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 
 /*
 |--------------------------------------------------------------------------
