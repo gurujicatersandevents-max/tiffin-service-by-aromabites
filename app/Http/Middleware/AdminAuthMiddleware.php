@@ -34,6 +34,9 @@ class AdminAuthMiddleware
 
         session(['admin_last_activity' => time()]);
 
-        return $next($request);
+        $response = $next($request);
+        $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+
+        return $response;
     }
 }
